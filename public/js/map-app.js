@@ -252,6 +252,7 @@ function wireOriginal() {
   btn.onclick=()=>selectDay(d.id,{scroll:true});details.querySelector('.plan-body').prepend(btn);
   details.querySelector('summary').addEventListener('click',()=>{if(!details.open)selectDay(d.id);});
   details.querySelectorAll('.plan-stop').forEach((node,j)=>{
+   if(d.planMap[j]===null)return;
    const b=document.createElement('button');b.type='button';b.className='map-step-link';b.textContent='地图定位 ↗';
    b.onclick=()=>{let br=d.defaultBranch;selectDay(d.id,{scroll:true,branch:br});const n=d.planMap[j]??0;selectStop(Math.min(n,route.length-1));};
    node.querySelector('.plan-content').append(b);

@@ -8,8 +8,8 @@ const {days, places, foods, branches} = JSON.parse(await readFile(
 
 test('eight day trip retains the flight anchors, lake and hotel sequence', () => {
   assert.deepEqual(days.map(d => d.date), ['1/28','1/29','1/30','1/31','2/1','2/2','2/3','2/4','2/5']);
-  assert.match(days[1].subtitle, /HX692.*09:10.*15:00/);
-  assert.match(days[8].subtitle, /HX693.*16:00.*21:20/);
+  assert.match(days[1].subtitle, /HX690.*08:30.*14:20/);
+  assert.match(days[8].subtitle, /HX691.*15:20.*20:40/);
   assert.equal(days[4].defaultBranch, 'lake');
   assert.ok(branches.lake.some(s => s.place === 'lake'));
   assert.equal(days[5].stops.at(-1).place, 'takimoto');
@@ -31,5 +31,38 @@ test('mobile inserts keep existing numeric record IDs separate and place referen
       if (s.place) assert.ok(places[s.place]?.query, s.place);
       for (const choice of s.choices || []) assert.ok(foods[choice]?.query, choice);
     }
+  }
+});
+
+test('booked local times and three-hour check-in targets agree across the journey', () => {
+  const [eve, out] = days;
+  const back = days.at(-1);
+  const airport = out.insert[0].find(s => s.key === 'hkg');
+  assert.match(places[airport.place].query, /二號客運大樓/);
+  assert.equal(airport.time, '05:30 香港');
+  assert.equal(eve.stops.at(-1).time, '次日 ' + airport.time);
+  assert.equal(out.insert[0].at(-1).time, '08:30 香港');
+  assert.match(out.insert[0].at(-1).title, /HX690/);
+  assert.equal(out.stops[0].time, '14:20–15:30 日本');
+  assert.equal(back.stops[4].place, 'ctsintl');
+  assert.equal(back.stops[4].time, '12:20 日本');
+  assert.match(back.insert[6][0].title, /HX691/);
+  assert.deepEqual(back.insert[6].map(s => s.time), ['15:20 日本','20:40 香港']);
+  for (const day of [out, back]) {
+    for (const step of [...day.stops, ...Object.values(day.insert).flat()]) {
+      assert.match(step.time, / (香港|日本)$/);
+    }
+    assert.equal(day.planMap.length, day.stops.length + Object.values(day.insert).flat().length);
+  }
+});
+
+test('flight summaries and handbook copies only refer to the booked flights', async () => {
+  for (const file of ['public/data/itinerary.json', 'public/guide.html', 'tools/map-data.js',
+                      'standalone/index.html', 'archive/original/index.html']) {
+    const text = await readFile(new URL('../' + file, import.meta.url), 'utf8');
+    assert.deepEqual([...new Set(text.match(/HX\d{3}/g))].sort(), ['HX690', 'HX691'], file);
+    assert.match(text, /HX690.{0,55}08:30.{0,55}14:20/, file);
+    assert.match(text, /HX691.{0,55}15:20.{0,55}20:40/, file);
+    assert.match(text, /05:30.{0,45}T2/, file);
   }
 });

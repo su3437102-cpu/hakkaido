@@ -73,7 +73,7 @@ function render(){
  $('intro').innerHTML='<div><b>'+esc(day.label)+'　'+day.date.replace('/',' 月 ')+' 日</b><h1>'+esc(title)+'</h1><span>'+esc(city?'室内艺术与咖啡':day.subtitle)+'</span></div>';
  $('mapTitle').textContent=day.label+' · '+title;
  $('branch').innerHTML=Object.entries(day.branches||{}).map(([k,v])=>'<button data-branch="'+k+'" aria-pressed="'+(branch===k)+'">'+esc(v.replace('已选 · ',''))+'</button>').join('');
- $('notice').textContent=['d1','d8'].includes(day.id)?'均为当地时间，航班以出票通知为准。':day.id==='d4'&&!city?'前晚查天气、往返巴士及末班，风雪时改市内。':'时段可灵活调整，交通以当日班次为准。';
+ $('notice').textContent=day.flightNotice||(day.id==='d4'&&!city?'前晚查天气、往返巴士及末班，风雪时改市内。':'时段可灵活调整，交通以当日班次为准。');
  $('stops').innerHTML=rows.map(renderStop).join('');
  $('notes').innerHTML='<p>'+esc(city?'场馆和交通待定，出发前查周一开放情况。':day.note)+'</p><p>点序号标记完成。导航使用 Google 地图，需联网。餐厅按店名查入口。</p><a href="guide.html#trip-plan-'+day.id+'">查看详细交通说明</a>';
  $('tabs').hidden=false;
