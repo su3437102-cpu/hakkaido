@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>北海道行前准备 · 2027 冬旅</title>
+<style>
+:root{--ink:#122f4c;--blue:#115681;--line:#dce6ed;--muted:#4e6579;--green:#0f695a;--soft:#eaf4fc;color:var(--ink);font:100%/1.72 system-ui,-apple-system,"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;background:#f3f7fa;scroll-padding-top:82px}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,blockquote,dl,dd{margin:0}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-wrap:anywhere}
+a,button,summary,input,.task{cursor:pointer;touch-action:manipulation}
+a,button{font:inherit;color:var(--blue);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+button{border:none;padding:0;background:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #df791f;outline-offset:2px}
+header,.sticky{background:white}
+.top,.rail,main{max-width:1120px;margin:auto}
+.top,.home,.rail,.controls,.rail button,.shortcuts,.sources,.rule{display:flex;align-items:center;gap:12px}
+.top,.rail{padding:0 22px;min-height:64px}
+.top{font-size:.94rem;justify-content:space-between}
+.top a,.top button{min-height:44px;display:flex;align-items:center}
+.home{font-size:1.05rem;color:var(--ink);gap:9px}
+.home svg{width:30px}
+.controls{margin-left:auto;gap:18px;font-size:.91rem}
+.controls a:first-child{color:#a13f1a}
+.sticky{position:sticky;top:0;z-index:6;box-shadow:0 1px 0 var(--line);border-top:1px solid #edf2f7}
+.rail{min-height:60px;gap:20px}
+.rail button{font-size:.91rem;min-height:44px;gap:7px}
+#next{border-radius:10px;padding:0 16px;background:#104571;color:white;white-space:nowrap}
+#open{display:none}
+.progress{display:flex;gap:16px;align-items:center;flex:1;font-size:.92rem;font-variant-numeric:tabular-nums}
+progress{border:none;height:7px;border-radius:8px;overflow:hidden;width:100%;min-width:0;flex:1;appearance:none;background:#e2ebf1;accent-color:var(--green)}
+progress::-webkit-progress-bar{background:#e2ebf1}
+progress::-webkit-progress-value{background:#188870;border-radius:8px}
+progress::-moz-progress-bar{background:#188870;border-radius:8px}
+#status:not(:empty){font-size:.875rem;color:#8d3b16;background:#fff5e8;text-align:center;padding:5px}
+main{padding:24px 22px 72px;display:grid;grid-template-columns:264px minmax(0,1fr);gap:24px;align-items:start}
+nav,.banner,section{background:white;border-radius:18px;border:1px solid var(--line)}
+nav{position:sticky;top:82px;max-height:calc(100vh - 110px);overflow:auto;padding:14px 10px}
+nav strong{display:block;padding:4px 12px 10px}
+nav a,dialog a{display:flex;align-items:center;gap:14px;border-radius:9px;padding:8px 12px;font-size:.94rem;color:var(--ink);min-height:46px}
+nav a span,dialog a span{font-size:.82rem;color:#53718a;font-variant-numeric:tabular-nums}
+nav a.current,nav a:hover,dialog a:hover{background:var(--soft);text-decoration:none;color:var(--blue)}
+article{min-width:0}
+.banner{overflow:hidden}
+.cover{height:206px;background:#e7f4ff;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 5%}
+.winter{height:100%;position:absolute;right:0;top:0;width:auto}
+.cover>div{position:relative}
+.cover b{font-size:.9rem;letter-spacing:.06em;color:#24567e}
+h1{font-size:2.4rem;line-height:1.3;margin:5px 0;letter-spacing:.02em}
+.cover p{font-size:1rem;font-weight:540}
+.shortcuts{padding:14px 24px;gap:9px;justify-content:space-between}
+.shortcuts a{display:flex;align-items:center;justify-content:center;background:var(--soft);border-radius:11px;flex:1;min-height:44px;font-size:.94rem;text-align:center}
+small,.end{font-size:.875rem}
+section{margin-top:18px;padding:26px 32px;counter-increment:chapter}
+h2{font-size:1.45rem;line-height:1.4;display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+h2:before{content:counter(chapter,decimal-leading-zero);font-size:.94rem;font-variant-numeric:tabular-nums;color:var(--blue);border-bottom:3px solid #ec9758;align-self:center}
+.sub,.end{color:var(--muted)}
+section p,aside,blockquote{margin:10px 0 16px}
+section p:last-child{margin-bottom:0}
+section p,section .task span span{color:#344d64}
+h3{font-size:1.16rem;line-height:1.5;margin:24px 0 8px}
+.task{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;gap:13px;padding:17px 0;position:relative;min-height:48px;border-top:1px solid var(--line)}
+.task input{appearance:none;background:white;margin:2px 0 0;width:25px;height:25px;border-radius:8px;border:2px solid #7a9ab3;display:grid;place-items:center}
+.task input:checked{background:var(--green);border-color:var(--green)}
+.task input:checked:after{content:"";border:solid white;border-width:0 2px 2px 0;width:6px;height:12px;transform:translateY(-2px) rotate(45deg)}
+.task strong{font-size:1.075rem;display:block;line-height:1.5;margin-bottom:5px}
+.task input:checked+span strong{color:var(--green)}
+.task input:checked+span strong:after{content:"　已完成";font-size:.82rem}
+.task span span{display:block}
+.task:focus-within,.task.spot{background:#f0f8ff;box-shadow:-8px 0 #f0f8ff,8px 0 #f0f8ff}
+#now .task:first-of-type{border:0;background:#fff5e8;padding:15px 16px;border-radius:12px}
+#now .task:first-of-type strong{color:#913d10}
+details{border:1px solid var(--line);border-radius:12px;padding:0 15px;margin:4px 0 12px}
+summary{color:var(--blue);font-weight:650;padding:12px 0}
+blockquote{background:#f2f7fb;border-left:3px solid #86b7d8;padding:12px 14px;border-radius:0 9px 9px 0;user-select:all}
+aside,.address,.bus{background:var(--soft);border-radius:12px;padding:16px 18px}
+.bus p{margin:8px 0}
+.bus small,.address small{display:block;color:#425c73}
+.sources{gap:6px 16px;flex-wrap:wrap;margin:6px 0 14px}
+.sources a{font-size:.91rem;padding:9px 0;text-decoration:underline;text-underline-offset:4px}
+.ticket{background:#104571;color:white;border-radius:14px;margin:20px 0;padding:20px 23px}
+.ticket small{color:#d8ecfb}
+.ticket h3{margin:2px 0 5px;font-size:1.29rem}
+.cost{font-size:1.75rem;font-weight:700}
+.cost small{font-weight:500}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;padding-top:14px;border-top:1px dashed #98adc5}
+.route span{text-align:center;font-size:.9rem;color:#deefff}
+.route b{display:block;color:white;font-size:1.03rem}
+.route:before{content:'';height:2px;background:#9cc1d9;position:absolute;left:12.5%;right:12.5%;top:44px}
+.route b:before{content:'';position:relative;display:block;margin:2px auto 8px;width:10px;height:10px;background:#ffbb73;border-radius:50%;outline:3px solid #104571}
+.fares div,.schedule div{display:flex;gap:16px;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
+.fares dd,time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fares div:last-child{color:var(--green);font-weight:700}
+.schedule div{justify-content:flex-start}
+time{color:var(--blue);width:6em;flex:none}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.phones a{background:var(--soft);border-radius:12px;padding:12px}
+.phones b{display:block;font-size:1.5rem}
+footer{color:var(--muted);font-size:.9rem;padding:20px 4px}
+footer a{display:inline-block;margin:8px 14px 0 0;padding:8px 0}
+dialog{color:var(--ink);border:none;border-radius:18px;width:min(420px,93vw);max-height:86vh;padding:8px 12px 14px}
+dialog::backdrop{background:#10294388}
+.rule{position:sticky;top:-8px;justify-content:space-between;background:white;padding:0 12px;border-bottom:1px solid var(--line)}
+.rule button{min-height:48px}
+@media(max-width:900px){
+ main{display:block;max-width:740px;padding:16px}
+ nav{display:none}
+ #open{display:flex}
+ section{padding:22px}
+ .top,.rail{max-width:740px;padding:0 16px}
+ .progress{gap:10px}
+ .rail{gap:14px}
+ .cover{height:clamp(138px,36vw,216px)}
+}
+@media(max-width:600px){
+ main{padding:0 0 40px}
+ .banner,section{border-radius:0;border-width:0 0 1px;margin-top:0}
+ section{padding:22px 5%;margin-top:10px}
+ .cover{background:linear-gradient(#cbe7fa,#f7fcff)}
+ .winter{width:100%;height:auto;top:auto;bottom:0}
+ .cover b{font-size:.84rem}
+ h1{font-size:clamp(1.55rem,6.4vw,2rem)}
+ h2{font-size:1.26rem;gap:10px}
+ .cover p{font-size:.875rem}
+ .top{min-height:55px}
+ .home{font-size:1rem}
+ .controls{gap:12px;font-size:.88rem}
+ .rail{min-height:55px}
+ .progress{display:block;font-size:.86rem}
+ progress{display:block;margin-top:4px;height:6px}
+ #next{padding:0 12px}
+ .shortcuts{padding:11px 12px;gap:6px}
+ .shortcuts a{font-size:.88rem}
+ .task{gap:10px}
+ .task strong{font-size:1.04rem}
+ .ticket{padding:16px}
+ .schedule div{gap:9px}
+ time{width:5.3em;font-size:.92rem}
+ footer{padding:16px}
+}
+@media(max-width:365px){
+ .top,.rail{gap:8px;padding:0 10px}
+ .home svg{width:24px}
+ .home{gap:4px}
+ .controls{gap:9px}
+ #next{padding:0 9px;font-size:.86rem}
+ .cover{height:125px}
+ .cover p,.cover b{font-size:.79rem}
+ .shortcuts a{font-size:.82rem}
+}
+@media print{
+ @page{margin:15mm}
+ :root{font-size:11pt;line-height:1.5;background:white}
+ header,.sticky,.shortcuts,nav,.winter,dialog,footer,.sources{display:none!important}
+ main,.cover{display:block;margin:0;padding:0;height:auto;background:white}
+ section,.banner{border:none;margin:0;padding:8px 0}
+ .task,blockquote,.schedule div,.ticket,.bus,.fares,.address{break-inside:avoid}
+ h2,h3,summary{break-after:avoid}
+ .task{padding:9px 0}
+ .ticket,.ticket small,.route b,.route span{color:var(--ink);background:white}
+ .ticket{border:1px solid}
+ .route:before,.route b:before{display:none}
+ .task input{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header id="top"><div class="top">
+<a class="home" href="index.html"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#104571"/><g fill="none" stroke="white" stroke-width="1.65" stroke-linecap="round"><path id="ice" d="M16 5v22M12.8 7.4 16 11l3.2-3.6M12.8 24.6 16 21l3.2 3.6"/><use href="#ice" transform="rotate(60 16 16)"/><use href="#ice" transform="rotate(120 16 16)"/></g><circle cx="16" cy="16" r="2.6" fill="#ffbb73"/></svg>每日行程</a>
+<div class="controls"><a href="#help">紧急求助</a><a href="prepare.html" download="北海道行前准备.html" id="savePage">保存离线版</a></div>
+</div></header>
+<div class="sticky"><div class="rail">
+<button type="button" id="open" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>目录</button>
+<div class="progress"><b id="score" aria-live="polite">准备进度</b><progress value="0" max="1" aria-label="行前准备进度"></progress></div>
+<button id="next" type="button">下一项待办</button>
+</div><div id="status" role="status"></div></div>
+<main>
+<nav aria-label="手册目录"><strong>行前目录</strong><a href="#now"><span>01</span>今天先办这几件事</a>
+<a href="#visa"><span>02</span>护照、签证和入境申报</a>
+<a href="#rail"><span>03</span>JR Pass 怎么买</a>
+<a href="#local"><span>04</span>每天分别坐什么车</a>
+<a href="#hk"><span>05</span>广州到香港，第一次坐国际航班</a>
+<a href="#stay"><span>06</span>住宿、保险和独行保障</a>
+<a href="#money"><span>07</span>付款、电话和离线资料</a>
+<a href="#pack"><span>08</span>冬季行李，照着装箱</a>
+<a href="#health"><span>09</span>药品、海关和雪地安全</a>
+<a href="#help"><span>10</span>紧急联络和求助日语</a>
+<a href="#return"><span>11</span>购物退税和回程</a>
+<a href="#last"><span>12</span>出门前最后一遍</a>
+</nav>
+<article>
+<div class="banner">
+<div class="cover"><svg class="winter" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#cbe7fa"/><stop offset=".63" stop-color="#f9eeea"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <linearGradient id="haze"><stop stop-color="#e7f4ff"/><stop offset=".34" stop-color="#e7f4ff" stop-opacity=".93"/><stop offset=".68" stop-color="#edf8ff" stop-opacity="0"/></linearGradient>
+ <g id="tree"><path d="m0 0 -8 25 3 -1 -9 19 5 -2 -12 23 8 -2 -12 22 25 -5 25 5 -13 -22 8 2 -11 -23 5 2 -10 -19 4 1Z" fill="currentColor"/><path d="m0 0 -9 26 8 -9 4 6 -3 -13m-3 14 -12 20 13 -9 13 5 -11 -13m-6 14 -15 24 16 -11 8 3 -10 -12m-4 15 -15 25 21 -13 14 6 -15 -14" fill="#f4fbff"/></g>
+ <g id="pines" color="#6498ba"><use href="#tree" transform="scale(.52)"/><use href="#tree" transform="translate(15 8) scale(.4)"/><use href="#tree" transform="translate(36 -13) scale(.7)"/><use href="#tree" transform="translate(55 5) scale(.5)"/></g>
+ <g id="car">
+ <rect y="0" width="134" height="50" rx="7" fill="#2b4257"/><rect y="2" width="134" height="42" rx="5" fill="#e44738"/>
+ <path d="M0 27h134v9H0z" fill="#ffedce"/><path d="M0 29h134v3H0z" fill="#ff9e40"/>
+ <path d="M4 3 Q7 -6 23 -5H119Q132 -5 134 3Z" fill="white"/>
+ <g fill="#213e58"><rect x="7" y="7" width="12" height="34" rx="2"/><rect x="115" y="7" width="12" height="34" rx="2"/><rect x="23" y="8" width="88" height="15" rx="2"/></g>
+ <path d="M27 10h80v8H27zM10 10h6v12h-6zM118 10h6v12h-6z" fill="#ffe2a1"/>
+ <path d="M43 8v15m16 -15v15m16 -15v15m16 -15v15" stroke="#253f53" stroke-width="4"/>
+ </g>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v300H0z"/>
+<circle cx="682" cy="85" r="43" fill="#ffac73"/><path d="M517 44q45 -2 60 -6t40 4l27 2ZM626 98l53 -5 25 3 68 2Z" fill="#fffaf0"/>
+<path d="M155 209 382 98 431 112 488 75 523 91 570 59 613 85 635 107 665 116 722 86 753 109 800 85V241H0Z" fill="#91b7d6"/>
+<path d="m382 98 49 14 57 -37 35 16 47 -32 43 26 22 22 30 9 57 -30 31 23 47 -24v17l-41 23 -34 -19 -25 25 20 -36 -56 35 -55 -24 -32 -34 10 28 -23 -16 -39 42 9 -23 -42 26 25 -30 -28 -20 -40 51 14 -29 -46 33 -45 -19 -80 50Z" fill="#fafdff"/>
+<path d="m570 59 -12 45 23 16 -9 -21 34 29 -14 -28 48 39 -28 -32 -27 -23Z" fill="#628eb6"/>
+<path d="M209 216 416 150 472 139 536 154 570 139 626 155 693 135 749 152 800 123V271H0Z" fill="#abcce4"/>
+<path d="M217 233q261 -90 445 -58L800 161v139H0Z" fill="#f8fcff"/>
+<use href="#pines" x="455" y="140"/><use href="#pines" x="522" y="154"/><use href="#pines" x="587" y="151"/><use href="#pines" x="650" y="145"/><use href="#pines" x="711" y="139"/>
+<use href="#tree" color="#386c8e" transform="translate(754 76) scale(1.4)"/><use href="#tree" color="#285477" transform="translate(792 32) scale(2)"/>
+<path d="M302 255 800 214v12l-530 38Z" fill="#3b5876"/>
+<g transform="translate(476 205) rotate(-5) scale(.87)">
+ <use href="#car" x="268"/><use href="#car" x="134"/><use href="#car"/>
+ <rect x="-10" y="-3" width="55" height="51" rx="8" fill="#bf352c"/>
+ <rect x="-8" y="3" width="51" height="26" rx="4" fill="#172f48"/><path d="M-5 5h20v19H-5zm24 0h21v19H19z" fill="#527897"/>
+ <path d="m-4 19 14 -14h5v3L0 23zm24 -4 10 -10h6L21 20Z" fill="#88acc0"/>
+ <path d="M-11 31h56v5h-56Z" fill="#ffe5b0"/><circle cx="-2" cy="34" r="4" fill="#fff"/><circle cx="36" cy="34" r="4" fill="#fff"/>
+ <path d="M-12 3Q-10 -8 3 -8H40L50 1Z" fill="#fff"/><path d="M-9 43h54v7h-54Z" fill="#213e53"/>
+</g>
+<path d="M0 236Q134 203 418 264L800 223V300H0Z" fill="#d0e6f6"/><path d="M0 250Q285 232 536 274Q660 253 800 248V300H0Z" fill="#f7fcff"/>
+<use href="#tree" color="#34688a" transform="translate(437 176) scale(1.1)"/><use href="#tree" color="#173f68" transform="translate(398 120) scale(1.9)"/><use href="#tree" color="#224d70" transform="translate(802 144) scale(1.65)"/><use href="#tree" color="#245374" transform="translate(761 192) scale(1.15)"/>
+<path fill="url(#haze)" d="M0 0h800v300H0z"/>
+<g fill="#fff"><circle cx="490" cy="45" r="4"/><circle cx="406" cy="78" r="3"/><circle cx="715" cy="25" r="3"/><circle cx="613" cy="42" r="4"/><circle cx="760" cy="69" r="5"/><circle cx="551" cy="104" r="3"/><circle cx="667" cy="151" r="4"/><circle cx="587" cy="177" r="3"/><circle cx="480" cy="182" r="3"/></g>
+</svg>
+<div><b>北海道冬旅 · 2027</b><h1>行前准备手册</h1><p>1/29 – 2/5　日本 8 天</p></div></div>
+<div class="shortcuts"><a href="#visa">签证入境</a><a href="#rail">JR 购票</a><a href="#pack">装箱清单</a><a href="#last">离家检查</a></div>
+</div>
+<section id="now"><h2>今天先办这几件事</h2><p class="sub">先保住房间、确认出行条件，再付不能退的钱。</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-hold"><span><strong>先联系札幌酒店，保留 1 月 29 日的房间</strong><span>原记录中第一段订单从 <b>1 月 28 日</b>开始，实际 29 日才到。先看最新订单，若仍差一天，今天就联系酒店和预订平台。问清能否改期、首晚如何计费、后续房晚是否保留，拿到书面确认。别直接缺席，也别先取消原订单。</span></span></label>
+<details><summary>给酒店的日文，复制到订单消息里</summary>
+<blockquote lang="ja">1月28日から予約していますが、実際の到着は1月29日の17時頃です。1月29日以降の予約をキャンセルせずにお部屋を確保していただけますか。初日の料金と日程変更の可否も教えてください。</blockquote>
+<p>意思是：我预计 1 月 29 日 17 点左右到，请保留 29 日之后的房间，并告知首晚收费和改期办法。只在酒店官方渠道或原订单内补充姓名和订单号。</p>
+</details>
+<div class="sources"><a href="https://www.route-inn.co.jp/hotel_list/hokkaido/index_hotel_id_241/" target="_blank" rel="noopener noreferrer">札幌北口酒店官网</a></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-risk"><span><strong>先读出行提醒和退改条款</strong><span>外交部曾于 2026 年 3 月 26 日提醒中国公民近期避免前往日本。付款和出发前都要看最新公告，评估是否成行。确认签证延迟、暴雪、地震或交通停运时哪些费用可退，记下免费取消截止时间和时区。</span></span></label>
+<div class="sources"><a href="https://cs.mfa.gov.cn/aqtx/202607/t20260721_11988727.html" target="_blank" rel="noopener noreferrer">外交部赴日提醒原文</a><a href="https://cs.mfa.gov.cn/ljmdd/yz_645708/rb_647322/" target="_blank" rel="noopener noreferrer">中国领事服务网 · 日本</a><a href="https://sapporo.china-consulate.gov.cn/chn/" target="_blank" rel="noopener noreferrer">驻札幌总领馆</a></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-pending"><span><strong>把签证回执和取件方式放在一起</strong><span>签证已递交。按约 10 天估算，<b>2027 年 1 月 8 日前后</b>主动查进度。以实际签发及拿回护照为准，未收到就联系受理方确认补件、快递与取件安排。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-hkroom"><span><strong>确认香港前夜住宿和清晨去 T2 的车</strong><span>1 月 28 日住机场或东涌一带。问酒店首班车、上车点、是否到 T2、能否带大箱和提前退房。若不能确保 05:30 到 T2，前晚请前台安排出租车，留叫车和步行时间。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-returnplan"><span><strong>把 2 月 5 日晚抵港后的安排定下来</strong><span>20:40 才落地，还要过关取箱。当天是除夕，次日是春节。优先订可取消的香港返程夜，查 2 月 6 日返穗车票和假日交通。若仍想当晚回广州，先核实末班与口岸开放时间，备好住宿。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-remind"><span><strong>把三次铁路开售和两次跨境购票写进日历</strong><span>12 月 31 日看区域券，1 月 2 日和 3 日看登别往返指定席。1 月 14 日前后查去香港高铁，若 2 月 6 日返穗，1 月 23 日前后查回程。具体放票见下文。</span></span></label>
+</section>
+<section id="visa"><h2>护照、签证和入境申报</h2><p class="sub">签证决定你凭什么赴日。Visit Japan Web 用于入境审查和海关申报，两件事都要单独准备。</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-visa"><span><strong>收到护照后，逐字核对</strong><span>检查护照有效期覆盖全程、证件无破损。核对签证姓名拼音、护照号、入境有效期、次数和允许停留天数，确保覆盖 1 月 29 日入境及本次停留。再和机票姓名比对，有误立即联系受理方或航司。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-display"><span><strong>如果是电子签，先用手机实际打开一次</strong><span>中国境内签发的电子签，按代办给的带码通知操作。用手机扫通知上的二维码，按提示填写信息并显示 <b>Visa issuance notice</b>，确认右上角倒计时在走。可把扫码入口印在纸上。值机时要联网重新打开，截图、PDF 或打印件不能代替动态页面。贴纸签则随身带有签证页的护照原件。</span></span></label>
+<div class="sources"><a href="https://www.mofa.go.jp/j_info/visit/visa/visaonline.html" target="_blank" rel="noopener noreferrer">日本外务省 · 电子签</a><a href="https://www.mofa.go.jp/files/100380218.pdf" target="_blank" rel="noopener noreferrer">电子签出示图解 · 第 2 页</a></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-transit"><span><strong>确认广州出境、香港过境和返程所用证件</strong><span>按持中国普通护照从内地赴日准备。符合香港入境条件、持有效目的地证件和已确认续程票的过境旅客，每次可获准停留最多 7 天。准备护照、日本签证、往返机票和香港住宿。过境与单独赴港旅游规则不同，若按赴港旅游办理，另核对港澳通行证和有效签注。有疑问提前打 12367，最终以两地边检为准。</span></span></label>
+<div class="sources"><a href="https://www.immd.gov.hk/hkt/services/visas/overseas-chinese-entry-arrangement.html" target="_blank" rel="noopener noreferrer">香港入境处 · 过境</a></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-vjw"><span><strong>出签后填 Visit Japan Web，出发前复查</strong><span>打开下面的官网，用能在境外收邮件的邮箱注册并完成验证。登记本人护照，建立入境计划，输入抵达日 2027/1/29、出发地香港、航空公司 HX、航班号 690。日本住宿填第一晚实际入住的札幌酒店，按真实情况回答入境和海关问题。</span></span></label>
+<div class="address"><b>第一晚在日本的地址</b><br>ホテルルートイン札幌駅前北口<br>〒060-0807 北海道札幌市北区北7条西4丁目2-2<br>电话 <a href="tel:+81117272111">011-727-2111</a>（酒店备用号码）<br><small>如住宿调整，用最新确认单上的地址和电话。</small></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-qr"><span><strong>确认能显示入境审查和海关申报二维码</strong><span>在该次行程下完成两项登记，点开显示二维码，离线备好地址、航班和行程单。抵达时按现场指引出示；打不开就问工作人员如何现场填写。不要把电子签动态页、入境码和购物退税码混用。</span></span></label>
+<div class="sources"><a href="https://services.digital.go.jp/zh-cmn-hans/visit-japan-web" target="_blank" rel="noopener noreferrer">Visit Japan Web 中文说明</a><a href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">开始填写 VJW</a><a href="https://www.customs.go.jp/english/summary/passenger.htm" target="_blank" rel="noopener noreferrer">日本海关入境须知</a></div>
+</section>
+<section id="rail"><h2>JR Pass 怎么买</h2><p class="sub">按一名成人、普通车厢、不自驾、现有行程计算。金额均为日元。</p>
+<div class="ticket"><small>建议预购 · 连续 4 天</small><h3>札幌－登别区域铁路周游券</h3><div class="cost">¥10,000 <small>车站购买 ¥11,000</small></div>
+<div class="route"><span>1/31<b>小樽</b></span><span>2/1<b>千岁</b></span><span>2/2<b>去登别</b></span><span>2/3<b>回札幌</b></span></div></div>
+<p><b>开始日选 1 月 31 日。</b>不用买全国 JR Pass 或北海道全域券。北海道全域 5 日券预购 22,000 日元，这趟主要在札幌周边，区域券已经够用。不要从落地日开始算，否则 2 月 3 日回札幌时已经过期。</p>
+<h3>和每段单买相比</h3>
+<dl class="fares"><div><dt>札幌往返登别 · 普通车指定席</dt><dd>9,780</dd></div><div><dt>札幌往返小樽 · 快速自由席</dt><dd>800 × 2</dd></div><div><dt>以上两段合计</dt><dd>11,380</dd></div><div><dt>对比预购区域券，可省约</dt><dd>1,380</dd></div></dl>
+<p>这里按 JR 官网的登别往返示例和小樽自由席估算，尚未算 2 月 1 日札幌往返千岁的 JR 票。即使风雪取消支笏湖，保留小樽和登别往返时仍值得预购。如果取消登别，或找到特价票，再按实际结算价比较。</p>
+<aside><b>另外付钱的部分</b>　1 月 29 日和 2 月 5 日的机场列车在有效期外，自由席单程参考 1,230 日元。地铁、路面电车、支笏湖巴士、登别温泉巴士及景区门票均另付。</aside>
+<div class="sources"><a href="https://www.jrhokkaido.co.jp/global/cn/ticket/railpass/index.html" target="_blank" rel="noopener noreferrer">JR 北海道 · 票价与范围</a><a href="https://www.japan-guide.com/e/e6705.html" target="_blank" rel="noopener noreferrer">小樽普通票价参考</a><a href="https://www.japan-guide.com/e/e2435.html" target="_blank" rel="noopener noreferrer">机场票价参考</a></div>
+<h3>从购票到上车，按这个顺序</h3>
+<label class="task"><input type="checkbox" data-key="hk-prep-account"><span><strong>现在注册 JR 东日本在线预订系统</strong><span>选择 JR-EAST Train Reservation 中文站。姓名按护照录入，准备境外支付卡、银行验证方式与能收到验证码的手机号。持非日本护照的外籍旅客可买这张区域券。确认付款币种和取消手续费。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-buy"><span><strong>12 月 31 日起查区域券，开始日选 1 月 31 日</strong><span>按官网提前一个月、日本 10:00 即北京时间 09:00 开售。选择「札幌-登别区域铁路周游券」成人 1 张，连续使用至 2 月 3 日。签证仍在审理时可先查余量和退改规则，愿意承担退票费用再付款。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-outseat"><span><strong>1 月 2 日起查 2 月 2 日札幌至登别</strong><span>北京时间 09:00 起，选择「使用铁路周游券预约指定席」，查询 札幌 Sapporo 至 登別 Noboribetsu，目标约 10 点出发。选停靠登别的北斗或铃兰普通车指定席。核对是否已关联周游券，避免重复购买全价车票。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-backseat"><span><strong>1 月 3 日起查 2 月 3 日登别至札幌</strong><span>同样北京时间 09:00 起，按温泉巴士到站时间往后留至少 30 分钟，再选返程特急。两段都要有预约完成记录。若换乘没有足够余量，选更晚一班。</span></span></label>
+<div class="sources"><a href="https://www.eki-net.com/zh-CHS/jreast-train-reservation/Top/Index" target="_blank" rel="noopener noreferrer">JR 东日本中文订票</a><a href="https://www.jrhokkaido.co.jp/global/cn/ticket/reservation/index.html" target="_blank" rel="noopener noreferrer">开售与取票规则</a></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-collect"><span><strong>到日本后取实体券和两张指定席票</strong><span>在新千岁机场站或札幌站出示护照原件、预订确认邮件和会员编号，带上付款实体卡。找有护照识别的售票机或人工窗口。最迟 1 月 30 日办好，核对券面 1/31 至 2/3，以及两张座位票上的日期、方向、车厢和座号。旅行社兑换券另查其取票期限。</span></span></label>
+<p>持券日过自动闸机只放<b>周游券本券</b>，出闸后取回。指定席票用于找座位。登别特急全车指定席，提前领座位票；不要靠刷 IC 卡去登别。误车或停运先找站员重新安排，不自行换乘另一班的指定座位。</p>
+<blockquote lang="ja">札幌・登別エリアパスを受け取りたいです。2月2日の札幌から登別までと、2月3日の帰りの指定席もお願いします。</blockquote>
+<p>这句话给车站窗口看，请工作人员帮你取区域券和登别往返指定席。</p>
+</section>
+<section id="local"><h2>每天分别坐什么车</h2><p class="sub">日本境内下列时间均为日本当地时间，比广州、香港快 1 小时。列出的巴士时刻是查表参考，未代你订票。</p>
+<h3>1/29、2/5　机场与札幌</h3>
+<p>跟着「JR / 鉄道」走到新千歳空港駅。坐往札幌方向的快速 Airport 等列车，自由席用现金买普通乘车券或刷交通卡。4 号车是收费指定席，没另买座位票请按屏幕标识去自由席。回程从札幌乘往「新千歳空港」的车，坐到机场终点。</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-ic"><span><strong>决定交通卡，准备充值现金</strong><span>已有可用 Suica、ICOCA 等互通卡就带上。没有就到站问能否购买 Kitaca，或直接买纸票。准备日元纸币充值。卡和纸票二选一进出闸，区域券有效期内乘适用 JR 路段别再刷卡扣费。</span></span></label>
+<div class="sources"><a href="https://www.jrhokkaido.co.jp/global/english/travel/airport.html" target="_blank" rel="noopener noreferrer">机场列车与车厢</a><a href="https://www.jrhokkaido.co.jp/global/english/ticket/kitaca/index.html" target="_blank" rel="noopener noreferrer">Kitaca 使用范围</a></div>
+<h3>1/30、2/4　札幌市内</h3>
+<p>北口酒店步行到札幌站。地下通道「チ・カ・ホ」可走到大通，地铁南北线「さっぽろ」到「大通」一站，再到「すすきの」一站。坐得少按次付，出行多再在售票机比较地铁一日券。2 月 4 日为冰雪节首日，保留中午回酒店休息的时间。</p>
+<div class="sources"><a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener noreferrer">札幌冰雪节公告</a></div>
+<h3>1/31　小樽日归</h3>
+<p>用区域券乘 JR，认准终点或经停「小樽」，不要把「南小樽」当成小樽站。快速列车自由席无需提前锁车。下午约 16:15 看运河，回站前先看 JR 运行，别压末班。</p>
+<h3>2/1　支笏湖冰涛祭</h3>
+<label class="task"><input type="checkbox" data-key="hk-prep-lake"><span><strong>前一晚把去程和回程巴士一起存好</strong><span>札幌坐 JR 到「千歳」，别在南千岁或新千岁机场下车。出站找「千歳駅前」的北海道中央巴士「空4 支笏湖線」。提前 20–30 分钟排队，备零钱，先确认回程站牌。</span></span></label>
+<div class="bus"><b>周一白天游览 · 推荐衔接</b>
+<p><strong>11:48　千歳駅前</strong> 至 12:32 支笏湖</p>
+<p><strong>15:45　支笏湖</strong> 至 16:23 千歳駅前</p>
+<small>2026/12/11 修订表。按原计划 08:30 从札幌酒店出门，赶不上 08:38 从千岁开的早班；到早了就在站内等。17:45 另有回程，别把最后一班当首选。</small></div>
+<p>按公布时刻，巴士约 1,140 日元单程。2027 年冰涛祭为 1 月 30 日至 2 月 23 日，2 月 1 日为工作日，成人门票 1,000 日元。当天巴士往返加门票约 <b>3,280 日元</b>。免费活动接驳需要在 North Snow Land 等处换车，先到先得。遇强风、停运或回程没把握，改札幌室内备选。</p>
+<div class="sources"><a href="https://www.1000sai-chitose.or.jp/event/detail_1130.html" target="_blank" rel="noopener noreferrer">千岁观光联盟 · 冰涛祭</a><a href="https://www.chuo-bus.co.jp/city_route/pdf/chitose.pdf" target="_blank" rel="noopener noreferrer">空4 冬季时刻表 PDF</a><a href="https://www.chuo-bus.co.jp/city_route/course/chitose/" target="_blank" rel="noopener noreferrer">中央巴士 · 千岁线</a><a href="https://www.1000sai-chitose.or.jp/feature/loopbus" target="_blank" rel="noopener noreferrer">免费接驳换乘说明</a></div>
+<h3>2/2、2/3　登别温泉住一晚</h3>
+<label class="task"><input type="checkbox" data-key="hk-prep-onsenbus"><span><strong>保存道南巴士时刻表，核对车头终点</strong><span>JR「登別駅」出来找 N1。先问车是否经过 N13「第一滝本前」，直达可先寄小包。只到 N11「登別温泉」就下车步行或向旅馆问路。返程看往「登別駅前」方向，留足换车时间。</span></span></label>
+<p>现行表中 NA、NB 为前门上车预付，成人 450 日元；NC、ND 为中门上车取整理券、下车按显示金额付费。上车先看标志，备 1,000 日元纸币和硬币。不要假定每班都收交通卡。</p>
+<div class="sources"><a href="https://www.donanbus.co.jp/kougai/" target="_blank" rel="noopener noreferrer">道南巴士 · 第 2 项</a><a href="https://www.donanbus.co.jp/cms/wp-content/uploads/2026/09/2_R8.10.1_noboribetsu.pdf" target="_blank" rel="noopener noreferrer">登别站时刻表 PDF</a><a href="https://takimotokan.co.jp/en/access/" target="_blank" rel="noopener noreferrer">第一滝本館交通</a></div>
+</section>
+<section id="hk"><h2>广州到香港，第一次坐国际航班</h2><p class="sub">去程 1 月 28 日从广州出发。以下时间均为广州、香港时间 UTC+8，直到飞机抵达日本。</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-hsr"><span><strong>在 12306 核验乘车人和证件</strong><span>查广州东或广州南至香港西九龙。选出发站时看清车票，给天河到车站和安检留余量。若按含乘车日 15 天预售，1 月 14 日起查 1 月 28 日的车，1 月 23 日起查 2 月 6 日的车。以 12306 实际起售提醒为准，如有候补选项，按需要申请。</span></span></label>
+<p>带购票时使用的证件原件和过关证件。到西九龙后按指示办内地出境和香港入境，收好入境凭条。前往东涌可步行到九龙站乘东涌线，住机场附近则查机场快线、接驳或出租车。先下载香港酒店中英文地址和到店路线。</p>
+<div class="sources"><a href="https://www.12306.cn/index/" target="_blank" rel="noopener noreferrer">铁路 12306</a><a href="https://www.highspeed.mtr.com.hk/tc/ticket/ticket-purchase.html" target="_blank" rel="noopener noreferrer">香港高铁购票</a><a href="https://www.highspeed.mtr.com.hk/tc/guide/carriage-of-luggage.html" target="_blank" rel="noopener noreferrer">跨境高铁行李限额</a></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-outbound"><span><strong>核对香港航空两程的票规</strong><span>打开香港航空或原购票渠道，确认护照拼音、日期、航班、航站楼、托运件数和重量、手提尺寸和重量、票改通知、餐食及值机截止时间。需要加购行李或特殊餐就提前处理。不要按别人的票推断自己的额度。</span></span></label>
+<div class="schedule"><div><time>1/28 晚</time><span>证件装小包，手机充满电。核实车、预办退房、设两个闹钟，尽早睡。</span></div>
+<div><time>04:20</time><span>起床，04:45 到大堂。机场附近建议 05:00 前出发，住得远就更早。</span></div>
+<div><time>05:30</time><span>到香港机场 <b>T2</b>。看航班屏找 HX690 柜台，出示护照、签证和返程机票，托运行李，收好行李条。</span></div>
+<div><time>07:30</time><span>目标到登机口。办完托运直接按指引过安检、出境并前往实际登机区域。T2 是办理登机的地方，登机口看屏幕。</span></div>
+<div><time>08:30</time><span><b>HX690 香港 HKG 起飞</b>。起飞时间比登机截止时间晚，按登机牌规定提前到。</span></div>
+<div><time>14:20</time><span><b>日本时间</b>抵达新千岁 CTS。调快一小时，依次办入境审查、取行李、海关申报。箱子没到或损坏，在离开到达区前凭行李条报备。</span></div></div>
+<p>出关后按实际时间坐 JR，约 17:00 到札幌酒店是计划目标。若延误，尽早通知前台保留房间。</p>
+<div class="sources"><a href="https://www.hongkongairlines.com/" target="_blank" rel="noopener noreferrer">香港航空</a><a href="https://www.jrhokkaido.co.jp/global/english/travel/airport.html" target="_blank" rel="noopener noreferrer">机场列车与车厢</a><a href="https://www.jrhokkaido.co.jp/global/cn/travel/airport_disruption.html" target="_blank" rel="noopener noreferrer">机场线停运对策</a></div>
+</section>
+<section id="stay"><h2>住宿、保险和独行保障</h2><p class="sub">把住哪里、谁能帮助你、万一延误如何处理，提前写在手机和一张纸上。</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-hotel"><span><strong>核实三段日本住宿与现场费用</strong><span>1/29 至 2/2 札幌北口实际住 4 晚，2/2 至 2/3 登别第一滝本馆 1 晚，2/3 至 2/5 回原店 2 晚。逐单核对姓名、含餐、入住时限、付款状态，预留住宿税、入汤税及其他现场费用。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-storage"><span><strong>确认能否跨夜寄存大箱</strong><span>2/2 退房到 2/3 再入住之间，需要酒店同意。问清费用、取件时间，保留寄存凭证。若不行，提前查札幌站附近能过夜的寄存处和取件规则，或带箱到登别。</span></span></label>
+<blockquote lang="ja">2月2日にチェックアウトして、3日にまた泊まります。スーツケースを一晩預かっていただけますか。料金はいくらですか。</blockquote>
+<label class="task"><input type="checkbox" data-key="hk-prep-dinner"><span><strong>确认温泉旅馆晚餐时间、过敏和入住要求</strong><span>第一滝本館，北海道登別市登別温泉町55。电话 <a href="tel:+81143842111">0143-84-2111</a>。已含晚餐和早餐，提前确认最迟到馆时间。有食物过敏请先联系旅馆。交通延误时先联络旅馆，优先入住。</span></span></label>
+<div class="sources"><a href="https://www.route-inn.co.jp/hotel_list/hokkaido/index_hotel_id_241/" target="_blank" rel="noopener noreferrer">札幌北口酒店官网</a><a href="https://takimotokan.co.jp/en/access/" target="_blank" rel="noopener noreferrer">第一滝本館交通</a></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-dining"><span><strong>确认想去的餐厅和景点是否需要预约</strong><span>逐日打开「每日行程」里的餐厅，核对分店、休息日、最后点单时间、是否接受单人预约及取消费。小樽的若鶏時代なると和札幌站前的松尾成吉思汗都留一个附近备选。冰雪节期间先问一人位，别让晚餐卡住回程。若有过敏，把食材和严重程度写成日文随身带。</span></span></label>
+<blockquote lang="ja">一人です。今から入れますか。どのくらい待ちますか。</blockquote>
+<p>意思是我一个人，现在有位吗？大概要等多久？</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-policy"><span><strong>买覆盖全程的境外旅行险</strong><span>从离开广州当天覆盖到实际回家，确认包含香港、日本以及可能延住的天数。看境外医疗、救护转运、摔伤、航班与行李延误、取消或中断责任。重点看雪灾、已知事件和旅行警示除外条款，留好 24 小时救援电话和报案期限。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-contact"><span><strong>给家人留一份行程和失联处理办法</strong><span>分享航班、住宿前台、保险救援、紧急联系人和每晚报平安时间。去湖区或温泉前告知去向与预计返回时间。备份件加密，别把证件或订单二维码发到公开群。</span></span></label>
+</section>
+<section id="money"><h2>付款、电话和离线资料</h2><p class="sub">独自旅行最实用的三件备用品是现金、能上网的手机和一张不用解锁就能看的纸。</p>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-2"><span><strong>日元现金和两种支付方式</strong><span>可先准备 3万–5万日元现金作 8 天周转，分开放，另留港币给交通和突发情况。带可境外支付的实体卡和备用卡，确认额度、密码、取现费用和境外短信。刷卡优先以当地货币结算。</span></span></label>
+<p>按本页参考价，区域券 10,000 ＋ 机场 JR 往返 2,460 ＋ 支笏湖往返和门票 3,280 ＝ <b>15,740 日元</b>。另加登别巴士、市内交通、吃饭和购物。预付部分不用再备一份现金。</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-budget"><span><strong>分开算已付、到店付和应急金</strong><span>按订单逐笔记下未付房费、税费和押金，再加香港住宿与接驳、往返高铁、交通、通信和保险。日本餐饮若按每天 4,000–6,000 日元举例，8 天约 32,000–48,000 日元，按含餐和自己的消费调整。另留至少一晚临时住宿和一次改签的可用额度，别把它算进购物预算。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-11"><span><strong>分别解决香港和日本的上网问题</strong><span>若仍用国行 iPhone 13，优先选实体 SIM 或原卡漫游，先查手机是否支持 eSIM 再付款。日本 8 天可先按地图、翻译、消息估 10–20 GB，确认生效方式、热点、限速和 APN。香港值机时也要能联网打开电子签。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-sim"><span><strong>实测收短信、通话和紧急联络</strong><span>保留能收银行验证码的原号。双卡手机指定流量卡，按套餐关闭非目标卡的数据漫游和自动切换。纯流量卡可能不能打电话，提前安排语音漫游、酒店或车站求助方式。备取卡针和卡套。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-apps"><span><strong>装好应用并打开测试</strong><span>准备 12306、航司和酒店订单、地图导航、翻译、天气预警、保险和银行应用。下载日语离线翻译包及可用的离线地图，收藏两个机场、两家日本酒店、札幌站、千岁站和登别站。把常用地址截成图。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-15"><span><strong>建一个旅行离线文件夹，再打印一张应急纸</strong><span>存机票、酒店、保险、车票确认、两地接驳时刻表和本页。另存护照资料页用于遗失补办。纸上写酒店日文地址、电话、家人和保险救援号。开飞行模式试读，私人网站首次访问及重新登录仍要网络。电子签须现场联网展示。</span></span></label>
+</section>
+<section id="pack"><h2>冬季行李，照着装箱</h2><p class="sub">按中途洗一次衣服估算。把当天穿的也算进数量，先量箱子，再决定带多少。</p>
+<h3>穿在身上，广州出发时分层收纳</h3>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-3"><span><strong>防水防滑鞋 1 双</strong><span>鞋底深纹、脚趾有活动空间，穿着厚袜先走半天磨合。落地前换好，别穿光滑平底鞋上冰面。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-5"><span><strong>贴身排汗层 2–3 套，中层 1–2 件，外套 1 件</strong><span>贴身用速干或羊毛，外加抓绒或轻羽绒和挡风防雪外套。下身备保暖打底 2 条、长裤 2 条，其中一条挡风防泼水。室内暖气强，能随时脱一层最方便。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-6"><span><strong>护耳帽、围脖、防水手套</strong><span>各 1 件或 1 双。手套可加触屏内衬。雪面反光强，带太阳镜和防晒霜，隐形眼镜用户带备用框架眼镜。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-7"><span><strong>厚袜 4–5 双、内衣裤 4–5 套</strong><span>每天小包放一双干袜。睡衣按需要带，备洗衣袋、少量洗衣用品和湿衣密封袋，2 月 3 日回札幌洗衣。</span></span></label>
+<h3>贴身小包，不交给托运柜台</h3>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-0"><span><strong>护照原件、签证展示入口和登机资料</strong><span>护照装防水袋随身带，出入境时取用方便。备纸质航班、住宿和返程证明，另备一张近期证件照。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-1"><span><strong>购票和过关证件原件</strong><span>按通关方案备身份证、护照及适用的港澳通行证和签注。贵重物品、银行卡、少量现金分开放。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-8"><span><strong>手机、充电器、两根充电线</strong><span>手机放外套内袋保温，别和暖宝宝直接贴在一起。充电线分别放随身包和备用袋。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-9"><span><strong>日本和香港分别核对插头</strong><span>北海道 100V、50Hz，常见 A 型两扁脚；香港常见 G 型英标三方脚。标有 100–240V 的充电器按插脚配转换头。转换头不变电压，单电压 220V 电器留家里。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-10"><span><strong>充电宝和备用锂电池只随身带</strong><span>最省事是带 1 个容量标记清晰、完好且不超过 100Wh 的充电宝。单独保护端口，不托运、不放头顶行李架，飞行中不用它充电，也不给它充电。登机口临时托运小箱时先取出。出发前再查航司规则。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-spare"><span><strong>一套替换内衣、薄保暖层和一天必需品</strong><span>托运行李晚到也能过夜。带口罩、纸巾、空水瓶、耳机、笔、眼镜和少量合规零食。过安检前倒空水，入境前吃完不确定能否携带的食品。</span></span></label>
+<h3>托运行李和每天出门的小物</h3>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-4"><span><strong>可拆防滑鞋套 1 副</strong><span>出门前试装，带尖齿的放保护袋并核对高铁和航空安检，拿不准就在日本买。只在结冰路面按需使用，进车站、室内和上车前取下。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-13"><span><strong>润唇膏、护手霜、护肤和洗漱用品</strong><span>带牙刷牙膏、防晒、梳子、剃须或经期用品等个人必需品。随身液体、凝胶、膏霜通常每个容器不超过 100 mL，放进一个不超过 1 L 的可封透明袋。大瓶剩一点也按瓶身容量算。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-14"><span><strong>防雪罩或小伞、防水袋、暖宝宝</strong><span>带 2–3 个密封袋收湿物和电子设备，另备垃圾袋、购物袋、行李牌。暖宝宝到当地补充，隔衣使用，睡觉时取下。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-bagsize"><span><strong>连轮子和把手量箱，装好后称重</strong><span>港铁公布的跨境高铁成人行李合计上限 20 kg，每件长宽高之和不超过 130 cm。再查香港航空订单，两套规则分别满足。为返程购物留重量，刀具、喷雾、打火机、易燃品和受限电池不要凭经验带。</span></span></label>
+<div class="sources"><a href="https://www.highspeed.mtr.com.hk/tc/guide/carriage-of-luggage.html" target="_blank" rel="noopener noreferrer">跨境高铁行李限额</a><a href="https://www.cad.gov.hk/english/packing_tips.html" target="_blank" rel="noopener noreferrer">香港民航处 · 行李安检</a><a href="https://www.hongkongairlines.com/" target="_blank" rel="noopener noreferrer">香港航空</a></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-nightbag"><span><strong>单独准备登别一晚包</strong><span>2 月 1 日晚装好护照、钱包、周游券及两张座位票、旅馆确认单、药品、充电、内衣袜、次日衣物和洗漱品。大箱寄存前再核对一次，不把贵重物品留在箱里。</span></span></label>
+</section>
+<section id="health"><h2>药品、海关和雪地安全</h2><p class="sub">个人药物提前按成分核对。遇到意外先找安全地点，再处理行程和费用。</p>
+<label class="task"><input type="checkbox" data-key="hk-must-pack-12"><span><strong>常用药原包装、处方和急救小袋</strong><span>带日常必需药、创可贴、磨脚贴、体温计。保留药盒、成分、剂量与医生处方或英文说明。慢病药随身带，提前问医生跨时区和延误时的用药安排。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-medicine"><span><strong>按药物通用名查日本入境限制</strong><span>有些感冒药、止咳药、安眠镇静药、强效止痛药及注意力相关药物可能含受限成分。即使有处方也可能需要事前许可或禁止携带。成分不明先问日本主管机关，不自行停用处方药，不替人带药。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-food"><span><strong>清空箱子里容易被查扣的东西</strong><span>最简单是别带肉干、肉肠、带肉调料包、生鲜果蔬、植物种子。入境日本和返回内地都查食品及动植物检疫要求。别替陌生人捎包。对申报内容有疑问，先走咨询或申报通道。</span></span></label>
+<div class="sources"><a href="https://www.ncd.mhlw.go.jp/en/application2.html" target="_blank" rel="noopener noreferrer">日本厚生劳动省 · 管制药品</a><a href="https://www.customs.go.jp/english/summary/passenger.htm" target="_blank" rel="noopener noreferrer">日本海关入境须知</a></div>
+<h3>一个人走雪地时</h3>
+<p>小步、脚掌平落，双手尽量空出来。斑马线、车站门口、坡道和压实的雪特别滑。避开屋檐落雪区和封闭步道，不踏湖冰，不跨地狱谷护栏。衣袜湿了尽早换，发抖不止、麻木或走不稳就进室内求助。</p>
+<p>地铁和 JR 看站名、方向和车厢号码。等下车的人先走，车内静音，背包拿到身前。温泉先洗净身体，浴池内通常不穿泳衣，毛巾留在池外，浴场不拍照。酒后或身体不适先别泡，独自泡汤时间短些。</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-storm"><span><strong>出发前 72 小时和每天早晨看两处信息</strong><span>看日本气象厅和 JR 运行实况。暴雪停运时留在室内，通知酒店和家人，再问站员替代方案。地震先护头避开玻璃，按现场指引撤离，不乘电梯；在沿海感到强震或持续晃动就尽快往高处避难，留意海啸警报。</span></span></label>
+<div class="sources"><a href="https://www.jma.go.jp/bosai/map.html" target="_blank" rel="noopener noreferrer">日本气象厅预警</a><a href="https://www3.jrhokkaido.co.jp/webunkou/index_en.html" target="_blank" rel="noopener noreferrer">JR 运行实况</a><a href="https://sapporo.china-consulate.gov.cn/chn/" target="_blank" rel="noopener noreferrer">驻札幌总领馆</a></div>
+</section>
+<section id="help"><h2>紧急联络和求助日语</h2><p class="sub">把这一页截屏。电话卡不能通话时，直接请酒店前台、车站人员或附近商店代拨。</p>
+<div class="phones"><a href="tel:110"><b>110</b>日本报警</a><a href="tel:119"><b>119</b>日本急救、火警</a><a href="tel:118"><b>118</b>日本海上事故</a><a href="tel:999"><b>999</b>香港紧急求助</a></div>
+<p><b>中国驻札幌总领馆领保</b><br><a href="tel:+81115135335">+81 11 513 5335</a>　日本境内 011-513-5335</p>
+<p><b>外交部全球领事保护与服务应急热线</b><br><a href="tel:+861012308">+86 10 12308</a> 或 <a href="tel:+861065612308">+86 10 6561 2308</a></p>
+<p><b>日本国家旅游局游客热线</b>　全天，可用中文<br><a href="tel:+815038162787">+81 50 3816 2787</a>　日本境内 050-3816-2787</p>
+<div class="sources"><a href="https://www.japan.travel/en/plan/hotline/" target="_blank" rel="noopener noreferrer">日本游客热线</a><a href="https://sapporo.china-consulate.gov.cn/chn/" target="_blank" rel="noopener noreferrer">驻札幌总领馆</a></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-sos"><span><strong>把证件遗失、就医和手机丢失的处理顺序存好</strong><span>护照遗失先报警并索取受理编号，再联系领馆了解补办和出境流程。手机丢失先远程锁定、停 SIM、冻结支付。就医紧急时先打 119，安全后联系保险救援，保存病历、发票、药单和交通中断证明。</span></span></label>
+<details><summary>点开给工作人员看 · 五句求助日语</summary>
+<p>我不会日语，可以用翻译软件吗？</p>
+<blockquote lang="ja">日本語が話せません。翻訳アプリを使ってもいいですか。</blockquote>
+<p>这辆车到支笏湖吗？返程在哪里等？</p>
+<blockquote lang="ja">このバスは支笏湖に行きますか。帰りのバス乗り場はどこですか。</blockquote>
+<p>去机场的列车停了，请问怎么去？</p>
+<blockquote lang="ja">新千歳空港行きの電車が止まっています。ほかの行き方を教えてください。</blockquote>
+<p>我摔伤了，请帮我叫救护车。</p>
+<blockquote lang="ja">転んでけがをしました。救急車を呼んでください。</blockquote>
+<p>我的护照不见了，请带我去附近的警察岗亭。</p>
+<blockquote lang="ja">パスポートをなくしました。近くの交番まで案内してください。</blockquote>
+</details>
+</section>
+<section id="return"><h2>购物退税和回程</h2><p class="sub">2027 年 2 月 5 日，HX691 新千岁 15:20 起飞，日本时间。香港时间 20:40 抵达。</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-refund"><span><strong>有退税商品时，先做海关确认，再交托运行李</strong><span>日本自 2026 年 11 月 1 日起实施新的退税方式。在适用店铺按含税价支付，确认商家的退款方式和手续费。保留收据，把需要退税的商品放在容易取出的地方，携带护照并按规定带离日本。</span></span></label>
+<p>到新千岁国际出发区后，<b>把需要退税的商品和箱子留在身边</b>。按机场指示在退税终端或符合条件时用 Visit Japan Web 办理海关确认。若提示查验，先带商品去指定地点。完成后再托运，按店铺的退款方式查收。</p>
+<div class="sources"><a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener noreferrer">日本观光厅 · 退税新规</a><a href="https://services.digital.go.jp/zh-cmn-hans/visit-japan-web/news/20261102-01" target="_blank" rel="noopener noreferrer">新千岁在线退税说明</a></div>
+<label class="task"><input type="checkbox" data-key="hk-prep-homeward"><span><strong>2 月 4 日晚完成打包并确认返程交通</strong><span>查 HX691 航变、行李余量、JR 运行和机场巴士。暴雪预警时提前 30–60 分钟或更多，不能只依赖机场巴士，公路也会停运。备好航司联系渠道，遇中断尽早申请改签。</span></span></label>
+<div class="schedule"><div><time>09:00</time><span>札幌北口退房，查房间、保险箱、插座和寄存处。步行去札幌站。</span></div>
+<div><time>09:40 左右</time><span>按现场班次乘机场列车。区域券已到期，另买票或刷 IC 卡。机场到站后先找国际出发区。</span></div>
+<div><time>11:40 前</time><span>若在国内线用餐，最晚这时动身去国际楼。需要退税或遇延误就跳过采购和午餐。</span></div>
+<div><time>12:20 前</time><span>到国际航站楼，退税商品先完成海关确认，再办理托运、安检和出境。排队久时及时询问航司。</span></div>
+<div><time>14:20</time><span>目标到登机口。看显示屏和登机牌，15:20 起飞。</span></div>
+<div><time>20:40</time><span>香港时间抵港。入境取箱，向家人报平安，按预先准备的交通或住宿方案走。</span></div></div>
+<div class="sources"><a href="https://www.jrhokkaido.co.jp/global/cn/travel/airport_disruption.html" target="_blank" rel="noopener noreferrer">机场线停运对策</a><a href="https://www.hongkongairlines.com/" target="_blank" rel="noopener noreferrer">香港航空</a></div>
+</section>
+<section id="last"><h2>出门前最后一遍</h2><p class="sub">1 月 27 日晚打包，1 月 28 日离家前再对一遍。</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-docs"><span><strong>摸到原件，打开凭证</strong><span>护照、签证、购票和过关证件、钱包、手机、钥匙。如用电子签，试开动态页。确认返程机票、第一晚酒店和保险都能找到。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-checkbag"><span><strong>称行李，过安检</strong><span>液体分袋，充电宝随身，取出受限物。给行李拍照，记下箱子特征。把到达日本要穿的厚衣服和手套放在容易取的位置。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-flat"><span><strong>把家里安排好</strong><span>处理易腐食品和垃圾，安排宠物、植物及快递。检查炉火、燃气、水龙头、非必要电源、门窗。留下应急钥匙或可靠联系人。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-route"><span><strong>确认车站、酒店和接驳</strong><span>对照高铁票确认广州东或广州南，截图西九龙到香港酒店的路线。确认次日到 T2 的车及备选，查航变。把行程发给家人。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-offline"><span><strong>把最重要的资料留在手机本地</strong><span>点顶部「保存离线版」下载独立网页。iPhone 也可在 Safari 里点分享、打印，在预览页上用双指放大，再点分享，存到「文件」里的「我的 iPhone」。开启飞行模式试读。离线网页与在线记录分开，换设备前到首页「旅行资料」备份勾选记录。</span></span></label>
+<p class="end">核对日期为 2026 年 12 月 29 日。航班与住宿按已有行程，签证状态以实际通知为准。车费、巴士时刻、假日安排及入境规定可能调整，请在付款和出发前复核各节原始来源。</p></section>
+
+<footer>勾选只保存在当前浏览器。换设备前，在每日行程的「旅行资料」里备份记录。离线版保留正文，外部链接和电子签展示需要联网。<br>
+<a href="#top">回到顶部</a><a href="index.html">每日行程</a><button type="button" id="print">打印或存为 PDF</button></footer>
+</article>
+</main>
+<dialog aria-label="行前目录"><div class="rule"><strong>行前目录</strong><button type="button" id="close">关闭</button></div></dialog>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const copy=document.documentElement.cloneNode(true);
+ if(location.protocol==='https:'){
+  for(const link of copy.querySelectorAll('a[href="index.html"]'))link.href=location.origin+location.pathname.replace(/[^/]*$/,'');
+ }
+ $('savePage').onclick=e=>{
+  e.preventDefault();
+  const file=new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'});
+  const link=document.createElement('a');
+  link.download='北海道行前准备.html';
+  link.href=URL.createObjectURL(file);
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ };
+ const tasks=[...document.querySelectorAll('[data-key]')];
+ const meter=document.querySelector('progress');
+ const nav=document.querySelector('nav');
+ const dialog=document.querySelector('dialog');
+ const warn=()=>$('status').textContent='浏览器存储不可用，可在本页勾选，关闭前请存为 PDF。';
+ function progress(){
+   const done=tasks.filter(el=>el.checked).length;
+   meter.max=tasks.length;meter.value=done;
+   $('score').textContent='已完成 '+done+' / '+tasks.length;
+   $('next').textContent=done===tasks.length?'全部完成':'下一项待办';
+ }
+ function restore(){
+  try{for(const el of tasks)el.checked=localStorage.getItem(el.dataset.key)==='1'}catch{warn()}
+  progress();
+ }
+ tasks.forEach(el=>el.addEventListener('change',()=>{
+  try{localStorage.setItem(el.dataset.key,el.checked?'1':'0')}catch{warn()}
+  el.parentNode.classList.remove('spot');progress();
+ }));
+ restore();window.addEventListener('storage',restore);
+ window.addEventListener('pageshow',ev=>{if(ev.persisted)restore()});
+ $('next').onclick=()=>{
+  document.querySelector('.spot')?.classList.remove('spot');
+  const list=tasks.filter(el=>!el.checked);
+  if(!list.length){location.hash='top';return}
+  const el=list.find(el=>el.getBoundingClientRect().top>100)||list[0];
+  el.parentNode.classList.add('spot');el.focus({preventScroll:true});
+  el.parentNode.scrollIntoView({block:'start'});
+ };
+ dialog.insertAdjacentHTML('beforeend',nav.innerHTML.replace('<strong>行前目录</strong>',''));
+ $('open').onclick=()=>dialog.showModal();
+ $('close').onclick=()=>dialog.close();
+ dialog.addEventListener('click',e=>{if(e.target.closest('a'))dialog.close()});
+ const items=[...nav.querySelectorAll('a')];
+ const sections=[...document.querySelectorAll('section')];
+ function highlight(){
+  const index=sections.reduce((n,el,i)=>el.getBoundingClientRect().top<=130?i:n,0);
+  items.forEach((el,i)=>el.classList.toggle('current',i===index));
+ }
+ window.addEventListener('scroll',highlight,{passive:true});highlight();
+ let opened=[];
+ window.addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details:not([open])')];opened.forEach(el=>el.open=true)});
+ window.addEventListener('afterprint',()=>opened.forEach(el=>el.open=false));
+ $('print').onclick=()=>window.print();
+ if(location.protocol==='file:'){
+   $('savePage').textContent='打印 / PDF';$('savePage').onclick=e=>{e.preventDefault();window.print()};
+ }
+})();
+</script></body></html>

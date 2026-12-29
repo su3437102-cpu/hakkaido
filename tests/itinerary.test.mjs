@@ -66,3 +66,24 @@ test('flight summaries and handbook copies only refer to the booked flights', as
     assert.match(text, /05:30.{0,45}T2/, file);
   }
 });
+
+test('the online and offline preparation guides share the same checklist and chapter links', async () => {
+  const read = file => readFile(new URL('../' + file, import.meta.url), 'utf8');
+  const page = await read('public/prepare.html');
+  assert.equal(page, await read('standalone/prepare.html'));
+  for (const file of ['public/index.html','public/guide.html','standalone/index.html']) {
+    assert.match(await read(file), /href="prepare.html"/);
+  }
+  const keys = [...page.matchAll(/data-key="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(keys.length, 60);
+  assert.equal(new Set(keys).size, keys.length);
+  for (let i = 0; i < 16; i++) assert.ok(keys.includes('hk-must-pack-' + i));
+  for (const key of keys) assert.match(key, /^hk-(must-pack-\d+|prep-[a-z]+)$/);
+  const chapters = [...page.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(chapters.length, 12);
+  for (const id of chapters) assert.ok(page.includes('href="#' + id + '"'));
+  assert.match(page, /开始日选 1 月 31 日/);
+  assert.match(page, /连续使用至 2 月 3 日/);
+  assert.match(page, /HX690 香港 HKG/);
+  assert.match(page, /HX691 新千岁 15:20/);
+});

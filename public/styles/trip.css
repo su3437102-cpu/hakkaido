@@ -129,3 +129,8 @@ h2{font-size:1.15rem;line-height:1.4}
  #intro h1{font-size:1.7rem}
 }
 .mapping .brand{width:100%;flex:none}
+
+.brand .prep-link{margin-left:auto;padding:10px 9px;display:flex;align-items:center;min-height:44px;font-weight:650;font-size:.91rem;background:#edf5fc;border-radius:10px}
+.brand #more{margin-left:4px}
+@media(max-width:460px){.brand span{display:none}}
+@media(max-width:365px){.brand{padding:0 9px;gap:5px}.brand strong{font-size:1.04rem}.brand #more{margin-left:0}.brand .prep-link{padding-inline:6px}}
