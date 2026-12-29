@@ -1,1 +1,11 @@
-.lan-preview-banner{display:flex;gap:9px 16px;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:11px 16px;border:1px solid #bed9e5;border-radius:12px;background:#eaf7fc;color:#365e73;font-size:12px}.lan-preview-banner>b{color:#153a51;font-size:13px}.lan-preview-banner>span:nth-child(2){flex:1;min-width:230px}#lan-connection-status{font-size:11px;color:#187c63}#lan-connection-status.disconnected{color:#956328}@media print{.lan-preview-banner{display:none}}
+.lan-preview-banner{display:flex;gap:9px 16px;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:11px 16px;border:1px solid #bed9e5;border-radius:12px;background:#eaf7fc;color:#365e73;font-size:12px}.lan-preview-banner>b{color:#153a51;font-size:13px}.lan-preview-banner>span:nth-child(2){flex:1;min-width:230px}#lan-connection-status{font-size:11px;color:#187c63}#lan-connection-status.disconnected{color:#956328}@media print{.lan-preview-banner{display:none}}.back-trip{position:sticky;top:0;z-index:2200;display:block;text-align:center;padding:12px;background:#104571;color:white!important;font-size:16px}
+html{scroll-padding-top:60px}
+@media(max-width:700px){
+ .shell .top{position:static;flex-wrap:wrap}
+ .shell :is(.panel,.day-plan,.plan-content,.map-stop-main,.route,.route-map-hub,.sidebar,.day>div){min-width:0;overflow-wrap:anywhere}
+ .shell .grid,.shell .dashboard{grid-template-columns:minmax(0,1fr)}
+ .shell :is(.panel,.day-plan,.map-stop-main) p{font-size:16px}
+ .shell .hero{display:none}
+}
+html{scroll-behavior:auto}
+.lan-preview-banner button{min-height:44px;font-size:14px;color:#104571;background:white;border:1px solid #bdd6e6;border-radius:9px;padding:0 10px}

@@ -277,6 +277,10 @@ addEventListener('offline',()=>{updateStatus();});
 addEventListener('online',()=>{if(view==='geo')ensureTiles();updateStatus();});
 addEventListener('resize',()=>{if(map&&view==='geo')map.invalidateSize();});
 wireOriginal();renderAll();setView(view);
+const detail=document.getElementById(location.hash.slice(1));
+if(detail?.matches('details.day-plan')){
+ detail.open=true;selectDay(detail.id.replace('trip-plan-',''));detail.scrollIntoView({block:'start'});
+}
 // Small public API for embedding and structural regression checks.
 window.HKRouteMap={selectDay,setView,getState:()=>({day:current,branch,view,stops:route.map(s=>({...s})),foods:currentFood.slice(),selected}),map:()=>map};
 })();

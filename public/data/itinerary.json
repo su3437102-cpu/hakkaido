@@ -124,7 +124,7 @@
       "name": "支笏湖温泉 / 冰涛祭一带",
       "lat": 42.7728,
       "lng": 141.4068,
-      "query": "支笏湖 氷濤まつり"
+      "query": "支笏湖温泉 千歳・支笏湖氷濤まつり"
     },
     "ski": {
       "name": "雪场与接驳地点待确认",
@@ -398,7 +398,9 @@
         3,
         3,
         3
-      ]
+      ],
+      "shortTitle": "广州到香港",
+      "subtitle": "高铁 · 车次待定"
     },
     {
       "id": "d1",
@@ -411,8 +413,8 @@
         {
           "place": "ctsintl",
           "time": "15:00–16:10",
-          "title": "入境、取行李",
-          "mode": "walk",
+          "title": "抵达新千岁 · 入境取行李",
+          "mode": "flight",
           "note": ""
         },
         {
@@ -424,10 +426,10 @@
         },
         {
           "place": "sapporo",
-          "time": "17:10",
+          "time": "16:20–17:10",
           "title": "JR快速Airport → 札幌",
           "mode": "rail",
-          "note": "原计划预留16:20–17:10；具体搭乘以现场运行情况为准。"
+          "note": "预计到札幌约 33–43 分钟，按当天运行情况乘车。"
         },
         {
           "place": "hotel",
@@ -471,7 +473,55 @@
         4,
         5,
         5
-      ]
+      ],
+      "shortTitle": "香港飞往札幌",
+      "subtitle": "HX692 · 09:10 – 15:00",
+      "insert": {
+        "0": [
+          {
+            "key": "wake",
+            "place": null,
+            "time": "05:40",
+            "title": "起床、准备退房",
+            "mode": "stay",
+            "note": "早餐后检查护照、液体和充电宝。"
+          },
+          {
+            "key": "hkg",
+            "place": "hkg",
+            "time": "06:10",
+            "title": "香港国际机场 T2",
+            "mode": "bus",
+            "note": "预留 3 小时办理托运、安检和出境，航站楼以通知为准。"
+          },
+          {
+            "key": "gate",
+            "place": "hkg",
+            "time": "08:20",
+            "title": "到登机口",
+            "mode": "stay",
+            "note": ""
+          },
+          {
+            "key": "depart",
+            "place": "hkg",
+            "time": "09:10",
+            "title": "HX692 香港起飞",
+            "mode": "stay",
+            "note": "飞行约 4 小时 50 分，日本快 1 小时。"
+          }
+        ],
+        "5": [
+          {
+            "key": "shop",
+            "place": null,
+            "time": "19:30–20:15",
+            "title": "附近便利店补给",
+            "mode": "walk",
+            "note": "买水、早餐和暖宝宝。"
+          }
+        ]
+      }
     },
     {
       "id": "d2",
@@ -493,14 +543,16 @@
           "time": "09:30",
           "title": "北海道大学雪景",
           "mode": "walk",
-          "note": "只走南侧校园，不追求走完整个校区。"
+          "note": "只走南侧校园，不追求走完整个校区。",
+          "transport": "步行约 15 分钟"
         },
         {
           "place": "chika",
           "time": "11:15",
           "title": "经札幌站进入Chi-Ka-Ho",
           "mode": "walk",
-          "note": ""
+          "note": "",
+          "transport": "步行约 20 分钟"
         },
         {
           "place": "redbrick",
@@ -514,7 +566,8 @@
           "time": "随后",
           "title": "札幌钟楼",
           "mode": "walk",
-          "note": ""
+          "note": "",
+          "transport": "步行约 15 分钟"
         },
         {
           "place": "nijo",
@@ -525,7 +578,8 @@
           "meal": "午餐",
           "choices": [
             "donburi"
-          ]
+          ],
+          "transport": "步行约 18 分钟"
         },
         {
           "place": "tower",
@@ -585,7 +639,9 @@
         5,
         6,
         8
-      ]
+      ],
+      "shortTitle": "札幌雪景散步",
+      "subtitle": "市内步行约 6–7 公里"
     },
     {
       "id": "d3",
@@ -607,7 +663,8 @@
           "time": "约10:00",
           "title": "JR抵达小樽",
           "mode": "rail",
-          "note": ""
+          "note": "",
+          "transport": "JR 函馆本线 · 约 33–46 分钟"
         },
         {
           "place": "sankaku",
@@ -675,7 +732,8 @@
           "time": "晚间",
           "title": "JR返回札幌站",
           "mode": "rail",
-          "note": ""
+          "note": "",
+          "transport": "JR 函馆本线 · 约 33–46 分钟"
         },
         {
           "place": "hotel",
@@ -696,14 +754,28 @@
         6,
         8,
         9
-      ]
+      ],
+      "shortTitle": "小樽运河日归",
+      "subtitle": "JR 往返 · 运河夜色",
+      "insert": {
+        "0": [
+          {
+            "key": "start",
+            "place": "hotel",
+            "time": "08:30",
+            "title": "从北口酒店出发",
+            "mode": "walk",
+            "note": ""
+          }
+        ]
+      }
     },
     {
       "id": "d4",
       "label": "D4",
       "date": "2/1",
       "title": "支笏湖冰涛祭 · 已选主线",
-      "summary": "2月1日已选支笏湖冰涛祭：札幌 → 千岁换乘 → 支笏湖 → 原路返回。札幌市内只作为强风雪或交通异常时的备选。",
+      "summary": "2 月 1 日主线为支笏湖，风雪时可选札幌市内。",
       "note": "08:30按原计划从酒店出发；JR至千岁后换巴士是交通方向示意，需核对2027冬季正式班次、往返衔接与末班。优先白天游览，不默认等亮灯；目标18:30回酒店整理登别一晚包。",
       "branches": {
         "lake": "已选 · 支笏湖冰涛祭",
@@ -722,7 +794,21 @@
         2,
         3,
         6
-      ]
+      ],
+      "shortTitle": "支笏湖冰涛祭",
+      "subtitle": "JR 换巴士 · 白天游览",
+      "insert": {
+        "1": [
+          {
+            "key": "station",
+            "place": "sapporo",
+            "time": "上午",
+            "title": "到札幌站乘 JR",
+            "mode": "walk",
+            "note": "先查千岁站往返支笏湖的巴士和末班时间。"
+          }
+        ]
+      }
     },
     {
       "id": "d5",
@@ -751,14 +837,16 @@
           "time": "约11:30",
           "title": "JR登别站",
           "mode": "rail",
-          "note": "原计划特急耗时约75–90分钟，需查正式时刻。"
+          "note": "原计划特急耗时约75–90分钟，需查正式时刻。",
+          "transport": "JR 特急 · 约 75–90 分钟"
         },
         {
           "place": "onsen",
           "time": "12:00左右",
           "title": "道南巴士 → 温泉街",
           "mode": "bus",
-          "note": "巴士约15–22分钟，衔接需留缓冲。"
+          "note": "巴士约15–22分钟，衔接需留缓冲。",
+          "transport": "道南巴士 · 约 15–22 分钟"
         },
         {
           "place": "onsen",
@@ -805,7 +893,9 @@
         4,
         6,
         7
-      ]
+      ],
+      "shortTitle": "登别温泉",
+      "subtitle": "JR 特急 · 道南巴士"
     },
     {
       "id": "d6",
@@ -841,14 +931,16 @@
           "time": "10:30起",
           "title": "道南巴士 → 登别站",
           "mode": "bus",
-          "note": ""
+          "note": "",
+          "transport": "道南巴士 · 约 15–22 分钟"
         },
         {
           "place": "sapporo",
           "time": "13:00–14:00左右",
           "title": "JR特急返回札幌",
           "mode": "rail",
-          "note": ""
+          "note": "",
+          "transport": "JR 特急 · 约 75–90 分钟"
         },
         {
           "place": "hotel",
@@ -887,7 +979,9 @@
         3,
         5,
         6
-      ]
+      ],
+      "shortTitle": "返回札幌",
+      "subtitle": "晨汤 · 温泉街 · JR"
     },
     {
       "id": "d7",
@@ -951,7 +1045,8 @@
           "time": "19:00",
           "title": "薄野冰雕会场",
           "mode": "walk",
-          "note": ""
+          "note": "",
+          "transport": "步行约 10–15 分钟"
         },
         {
           "place": "susukino",
@@ -983,7 +1078,9 @@
         4,
         6,
         7
-      ]
+      ],
+      "shortTitle": "札幌冰雪节",
+      "subtitle": "大通雪像 · 薄野冰雕"
     },
     {
       "id": "d8",
@@ -1009,7 +1106,7 @@
         },
         {
           "place": "cts",
-          "time": "11:20左右",
+          "time": "10:30–11:20",
           "title": "JR快速Airport → 新千岁",
           "mode": "rail",
           "note": ""
@@ -1035,8 +1132,8 @@
         },
         {
           "place": "ctsintl",
-          "time": "15:00 / 16:00",
-          "title": "到登机口 / HX693起飞",
+          "time": "15:00",
+          "title": "到国际线登机口",
           "mode": "stay",
           "note": ""
         }
@@ -1055,7 +1152,39 @@
         5,
         5,
         5
-      ]
+      ],
+      "shortTitle": "札幌飞往香港",
+      "subtitle": "HX693 · 16:00 – 21:20",
+      "insert": {
+        "0": [
+          {
+            "key": "wake",
+            "place": "hotel",
+            "time": "07:30",
+            "title": "早餐、最后打包",
+            "mode": "stay",
+            "note": "检查护照、免税品和充电宝。"
+          }
+        ],
+        "6": [
+          {
+            "key": "depart",
+            "place": "ctsintl",
+            "time": "16:00",
+            "title": "HX693 新千岁起飞",
+            "mode": "stay",
+            "note": "计划时间，以出票通知为准。"
+          },
+          {
+            "key": "arrival",
+            "place": "hkg",
+            "time": "21:20",
+            "title": "抵达香港",
+            "mode": "flight",
+            "note": "按实际交通决定是否当晚返穗，预留入境时间。"
+          }
+        ]
+      }
     }
   ],
   "branches": {
@@ -1069,35 +1198,39 @@
       },
       {
         "place": "chitose",
-        "time": "以时刻为准",
-        "title": "JR到千岁 · 换乘点示意",
+        "time": "上午",
+        "title": "千岁站换乘巴士",
         "mode": "rail",
-        "note": ""
+        "note": "",
+        "transport": "JR"
       },
       {
         "place": "lake",
-        "time": "以时刻为准",
+        "time": "白天",
         "title": "支笏湖温泉 / 冰涛祭",
         "mode": "bus",
-        "note": "确认2027往返班次、末班及道路状况；午餐当地食堂，带能量棒。"
+        "note": "确认2027往返班次、末班及道路状况；午餐当地食堂，带能量棒。",
+        "transport": "巴士 · 往返班次待核"
       },
       {
         "place": "chitose",
         "time": "按返程班次",
         "title": "巴士回千岁",
         "mode": "bus",
-        "note": ""
+        "note": "",
+        "transport": "巴士 · 往返班次待核"
       },
       {
         "place": "sapporo",
         "time": "晚间",
         "title": "JR返回札幌",
         "mode": "rail",
-        "note": ""
+        "note": "",
+        "transport": "JR"
       },
       {
         "place": "sapporo",
-        "time": "返程时间允许时",
+        "time": "时间允许时",
         "title": "札幌站附近晚餐",
         "mode": "walk",
         "note": "只选一家，不为名店长时间排队。",
@@ -1108,10 +1241,10 @@
       },
       {
         "place": "hotel",
-        "time": "18:30目标 · 整理登别一晚包",
+        "time": "目标 18:30",
         "title": "回北口酒店休息",
         "mode": "walk",
-        "note": ""
+        "note": "整理明天的登别一晚包。"
       }
     ],
     "ski": [
@@ -1194,10 +1327,10 @@
       },
       {
         "place": "hotel",
-        "time": "18:30目标 · 整理登别一晚包",
+        "time": "目标 18:30",
         "title": "回北口酒店休息",
         "mode": "walk",
-        "note": ""
+        "note": "整理明天的登别一晚包。"
       }
     ]
   }

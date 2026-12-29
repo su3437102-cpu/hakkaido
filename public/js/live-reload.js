@@ -1,4 +1,5 @@
 (() => {
+ if(location.hostname.endsWith('.chatgpt.site'))return;
  const status=document.getElementById('lan-connection-status');
  const setStatus=(text,disconnected=false)=>{if(status){status.textContent=text;status.classList.toggle('disconnected',disconnected);}};
  const key='hk-lan-preview-position-v1';

@@ -1,8 +1,9 @@
 (() => {
- const allowed=k=>/^hk-(route-map-|must-pack-|v2-plan$)/.test(k);
+ const allowed=k=>/^hk-(route-map-|must-pack-|v[23]-plan$|v2-check-\d+$|choice$|last-day$)/.test(k);
  const bar=document.createElement('div');bar.className='lan-preview-banner';
- bar.innerHTML='<b>重装备份与恢复</b><button type="button" id="export-records">备份我的记录</button><button type="button" id="import-records">恢复我的记录</button><input type="file" accept="application/json,.json" hidden><span role="status" aria-live="polite"></span>';
- (document.querySelector('.lan-preview-banner')||document.querySelector('header')).after(bar);
+ bar.innerHTML='<b>备份与恢复</b><button type="button" id="export-records">备份我的记录</button><button type="button" id="import-records">恢复我的记录</button><input type="file" accept="application/json,.json" hidden><span role="status" aria-live="polite"></span>';
+ const slot=document.getElementById('backups');
+ if(slot)slot.append(bar);else (document.querySelector('.lan-preview-banner')||document.querySelector('header')).after(bar);
  const status=bar.querySelector('[role=status]'),input=bar.querySelector('input');
  bar.querySelector('#export-records').onclick=()=>{
   try{const records={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(allowed(k))records[k]=localStorage.getItem(k);}

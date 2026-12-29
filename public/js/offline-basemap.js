@@ -57,7 +57,7 @@ function drawSources(ctx,c,z,detail=false){
  }
 }
 function drawLabels(ctx,c,z,occupied){
- if(z===9&&c.z<=11)return;
+ if(z===9&&(c.z<=11||c.z>=13))return;
  const factor=2**(c.z-z),left=c.x/factor,top=c.y/factor,right=(c.x+1)/factor,bottom=(c.y+1)/factor;
  for(let x=Math.floor(left);x<=Math.floor(right-1e-10);x++)for(let y=Math.floor(top);y<=Math.floor(bottom-1e-10);y++){
   const t=data.tiles[z+'/'+x+'/'+y];if(!t)continue;
@@ -90,7 +90,12 @@ const OfflineLayer=L.GridLayer.extend({
  createTile(coords){
   const el=document.createElement('canvas'),ratio=Math.min(window.devicePixelRatio||1,2);el.width=el.height=256*ratio;el.style.width=el.style.height='256px';el.setAttribute('aria-hidden','true');
   const ctx=el.getContext('2d');if(!ctx)return el;
-  ctx.scale(ratio,ratio);drawLand(ctx,coords);drawSources(ctx,coords,9,false);if(coords.z>=13)drawSources(ctx,coords,14,true);
+  ctx.scale(ratio,ratio);
+  // The detailed tiles paint an opaque background. Skip regional roads underneath.
+  const factor=2**(coords.z-14);
+  const detail=coords.z>=14&&data.tiles['14/'+Math.floor(coords.x/factor)+'/'+Math.floor(coords.y/factor)];
+  if(!detail){drawLand(ctx,coords);drawSources(ctx,coords,9,false);}
+  if(coords.z>=13)drawSources(ctx,coords,14,true);
   const occupied=[];drawRegionalLabels(ctx,coords,occupied);drawLabels(ctx,coords,9,occupied);if(coords.z>=13)drawLabels(ctx,coords,14,occupied);
   el.dataset.offlineTile=`${coords.z}/${coords.x}/${coords.y}`;
   return el;
