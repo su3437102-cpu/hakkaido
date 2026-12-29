@@ -79,8 +79,29 @@ blockquote{background:#f2f7fb;border-left:3px solid #86b7d8;padding:12px 14px;bo
 aside,.address,.bus{background:var(--soft);border-radius:12px;padding:16px 18px}
 .bus p{margin:8px 0}
 .bus small,.address small{display:block;color:#425c73}
-.sources{gap:6px 16px;flex-wrap:wrap;margin:6px 0 14px}
-.sources a{font-size:.91rem;padding:9px 0;text-decoration:underline;text-underline-offset:4px}
+.sources,.jump{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
+.sources a,.jump a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:8px 12px;border:1px solid #cadfee;border-radius:10px;text-align:center;background:#f5faff;font-size:.9rem;line-height:1.45}
+.sources a[href^="https:"]:after{content:"↗";font-size:.87em;margin-left:6px;flex:none}
+.sources a.shop{background:#e9f7ef;border-color:#b9dfcd;color:#116048}
+.sources a:hover,.jump a:hover{border-color:currentColor}
+.quick{padding:0 24px 15px;border:1px solid var(--line);border-top:0;background:white;border-radius:0 0 18px 18px}
+.banner{border-radius:18px 18px 0 0;border-bottom:0}
+.quick .sources{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quick a{font-size:.9rem;padding:6px 2px}
+.browse{background:#ecf5fd;border-radius:12px;padding:16px;margin-bottom:18px}
+.browse p,.extra{font-size:.94rem;line-height:1.65}
+section p.extra{margin:0 0 10px;padding-left:12px;border-left:3px solid #c1d9ec}
+.jump{margin:0}
+.jump a{background:white;padding:7px 11px}
+@media(max-width:600px){
+ .quick{border:0;padding:0 12px 12px;border-radius:0}
+ .quick .sources{gap:6px}
+ .quick a{font-size:clamp(.76rem,3.4vw,.9rem)}
+ .quick .sources a:after{margin-left:3px}
+ .jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jump a{padding:6px}
+ .sources a{font-size:.87rem}
+}
 .ticket{background:#104571;color:white;border-radius:14px;margin:20px 0;padding:20px 23px}
 .ticket small{color:#d8ecfb}
 .ticket h3{margin:2px 0 5px;font-size:1.29rem}
@@ -154,7 +175,7 @@ dialog::backdrop{background:#10294388}
 @media print{
  @page{margin:15mm}
  :root{font-size:11pt;line-height:1.5;background:white}
- header,.sticky,.shortcuts,nav,.winter,dialog,footer,.sources{display:none!important}
+ header,.sticky,.shortcuts,nav,.winter,dialog,footer,.sources,.quick,.jump{display:none!important}
  main,.cover{display:block;margin:0;padding:0;height:auto;background:white}
  section,.banner{border:none;margin:0;padding:8px 0}
  .task,blockquote,.schedule div,.ticket,.bus,.fares,.address{break-inside:avoid}
@@ -232,8 +253,9 @@ dialog::backdrop{background:#10294388}
 <g fill="#fff"><circle cx="490" cy="45" r="4"/><circle cx="406" cy="78" r="3"/><circle cx="715" cy="25" r="3"/><circle cx="613" cy="42" r="4"/><circle cx="760" cy="69" r="5"/><circle cx="551" cy="104" r="3"/><circle cx="667" cy="151" r="4"/><circle cx="587" cy="177" r="3"/><circle cx="480" cy="182" r="3"/></g>
 </svg>
 <div><b>北海道冬旅 · 2027</b><h1>行前准备手册</h1><p>1/29 – 2/5　日本 8 天</p></div></div>
-<div class="shortcuts"><a href="#visa">签证入境</a><a href="#rail">JR 购票</a><a href="#pack">装箱清单</a><a href="#last">离家检查</a></div>
+<div class="shortcuts"><a href="#visa">签证入境</a><a href="#rail">JR 攻略</a><a href="#pack">行李选购</a><a href="#last">离家检查</a></div>
 </div>
+<div class="quick" role="group" aria-label="常用网站"><div class="sources"><a href="https://www.12306.cn/index/" target="_blank" rel="noopener noreferrer">铁路 12306</a><a href="https://www.eki-net.com/zh-CHS/jreast-train-reservation/Top/Index" target="_blank" rel="noopener noreferrer">JR 订票</a><a href="https://services.digital.go.jp/zh-cmn-hans/visit-japan-web" target="_blank" rel="noopener noreferrer">日本入境申报</a></div></div>
 <section id="now"><h2>今天先办这几件事</h2><p class="sub">先保住房间、确认出行条件，再付不能退的钱。</p>
 <label class="task"><input type="checkbox" data-key="hk-prep-hold"><span><strong>先联系札幌酒店，保留 1 月 29 日的房间</strong><span>原记录中第一段订单从 <b>1 月 28 日</b>开始，实际 29 日才到。先看最新订单，若仍差一天，今天就联系酒店和预订平台。问清能否改期、首晚如何计费、后续房晚是否保留，拿到书面确认。别直接缺席，也别先取消原订单。</span></span></label>
 <details><summary>给酒店的日文，复制到订单消息里</summary>
@@ -244,8 +266,10 @@ dialog::backdrop{background:#10294388}
 <label class="task"><input type="checkbox" data-key="hk-prep-risk"><span><strong>先读出行提醒和退改条款</strong><span>外交部曾于 2026 年 3 月 26 日提醒中国公民近期避免前往日本。付款和出发前都要看最新公告，评估是否成行。确认签证延迟、暴雪、地震或交通停运时哪些费用可退，记下免费取消截止时间和时区。</span></span></label>
 <div class="sources"><a href="https://cs.mfa.gov.cn/aqtx/202607/t20260721_11988727.html" target="_blank" rel="noopener noreferrer">外交部赴日提醒原文</a><a href="https://cs.mfa.gov.cn/ljmdd/yz_645708/rb_647322/" target="_blank" rel="noopener noreferrer">中国领事服务网 · 日本</a><a href="https://sapporo.china-consulate.gov.cn/chn/" target="_blank" rel="noopener noreferrer">驻札幌总领馆</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-pending"><span><strong>把签证回执和取件方式放在一起</strong><span>签证已递交。按约 10 天估算，<b>2027 年 1 月 8 日前后</b>主动查进度。以实际签发及拿回护照为准，未收到就联系受理方确认补件、快递与取件安排。</span></span></label>
-<label class="task"><input type="checkbox" data-key="hk-prep-hkroom"><span><strong>确认香港前夜住宿和清晨去 T2 的车</strong><span>1 月 28 日住机场或东涌一带。问酒店首班车、上车点、是否到 T2、能否带大箱和提前退房。若不能确保 05:30 到 T2，前晚请前台安排出租车，留叫车和步行时间。</span></span></label>
+<label id="hk-stay" class="task"><input type="checkbox" data-key="hk-prep-hkroom"><span><strong>确认香港前夜住宿和清晨去 T2 的车</strong><span>1 月 28 日住机场或东涌一带。问酒店首班车、上车点、是否到 T2、能否带大箱和提前退房。若不能确保 05:30 到 T2，前晚请前台安排出租车，留叫车和步行时间。</span></span></label>
+<div class="sources"><a href="https://all.accor.com/hotel/6239/index.zh.shtml" target="_blank" rel="noopener noreferrer">东荟城诺富特 · 查房</a><a href="https://www.regala-hotels.com/en" target="_blank" rel="noopener noreferrer">丽豪航天城 · 查房</a><a href="https://www.regala-hotels.com/en/promotions/hotel-shuttle-bus-service-RGSH" target="_blank" rel="noopener noreferrer">丽豪机场接驳时刻</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-returnplan"><span><strong>把 2 月 5 日晚抵港后的安排定下来</strong><span>20:40 才落地，还要过关取箱。当天是除夕，次日是春节。优先订可取消的香港返程夜，查 2 月 6 日返穗车票和假日交通。若仍想当晚回广州，先核实末班与口岸开放时间，备好住宿。</span></span></label>
+<div class="sources"><a href="https://www.highspeed.mtr.com.hk/tc/trip-planner.html" target="_blank" rel="noopener noreferrer">香港高铁票价与班次</a><a href="https://www.mtr.com.hk/ch/customer/jp/index.php" target="_blank" rel="noopener noreferrer">港铁路线查询</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-remind"><span><strong>把三次铁路开售和两次跨境购票写进日历</strong><span>12 月 31 日看区域券，1 月 2 日和 3 日看登别往返指定席。1 月 14 日前后查去香港高铁，若 2 月 6 日返穗，1 月 23 日前后查回程。具体放票见下文。</span></span></label>
 </section>
 <section id="visa"><h2>护照、签证和入境申报</h2><p class="sub">签证决定你凭什么赴日。Visit Japan Web 用于入境审查和海关申报，两件事都要单独准备。</p>
@@ -254,10 +278,10 @@ dialog::backdrop{background:#10294388}
 <div class="sources"><a href="https://www.mofa.go.jp/j_info/visit/visa/visaonline.html" target="_blank" rel="noopener noreferrer">日本外务省 · 电子签</a><a href="https://www.mofa.go.jp/files/100380218.pdf" target="_blank" rel="noopener noreferrer">电子签出示图解 · 第 2 页</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-transit"><span><strong>确认广州出境、香港过境和返程所用证件</strong><span>按持中国普通护照从内地赴日准备。符合香港入境条件、持有效目的地证件和已确认续程票的过境旅客，每次可获准停留最多 7 天。准备护照、日本签证、往返机票和香港住宿。过境与单独赴港旅游规则不同，若按赴港旅游办理，另核对港澳通行证和有效签注。有疑问提前打 12367，最终以两地边检为准。</span></span></label>
 <div class="sources"><a href="https://www.immd.gov.hk/hkt/services/visas/overseas-chinese-entry-arrangement.html" target="_blank" rel="noopener noreferrer">香港入境处 · 过境</a></div>
-<label class="task"><input type="checkbox" data-key="hk-prep-vjw"><span><strong>出签后填 Visit Japan Web，出发前复查</strong><span>打开下面的官网，用能在境外收邮件的邮箱注册并完成验证。登记本人护照，建立入境计划，输入抵达日 2027/1/29、出发地香港、航空公司 HX、航班号 690。日本住宿填第一晚实际入住的札幌酒店，按真实情况回答入境和海关问题。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-vjw"><span><strong>出签后填 Visit Japan Web，出发前复查</strong><span>点「Visit Japan Web 官网」后选「开始使用」，用能在境外收邮件的邮箱注册并完成验证。日本数字厅提供免费服务，勿向代填网站提供护照资料。登记本人护照，建立入境计划，输入抵达日 2027/1/29、出发地香港、航空公司 HX、航班号 690。日本住宿填第一晚实际入住的札幌酒店，按真实情况回答入境和海关问题。</span></span></label>
 <div class="address"><b>第一晚在日本的地址</b><br>ホテルルートイン札幌駅前北口<br>〒060-0807 北海道札幌市北区北7条西4丁目2-2<br>电话 <a href="tel:+81117272111">011-727-2111</a>（酒店备用号码）<br><small>如住宿调整，用最新确认单上的地址和电话。</small></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-qr"><span><strong>确认能显示入境审查和海关申报二维码</strong><span>在该次行程下完成两项登记，点开显示二维码，离线备好地址、航班和行程单。抵达时按现场指引出示；打不开就问工作人员如何现场填写。不要把电子签动态页、入境码和购物退税码混用。</span></span></label>
-<div class="sources"><a href="https://services.digital.go.jp/zh-cmn-hans/visit-japan-web" target="_blank" rel="noopener noreferrer">Visit Japan Web 中文说明</a><a href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">开始填写 VJW</a><a href="https://www.customs.go.jp/english/summary/passenger.htm" target="_blank" rel="noopener noreferrer">日本海关入境须知</a></div>
+<div class="sources"><a href="https://services.digital.go.jp/zh-cmn-hans/visit-japan-web" target="_blank" rel="noopener noreferrer">Visit Japan Web 官网</a><a href="https://services.digital.go.jp/zh-cmn-hans/visit-japan-web/guide" target="_blank" rel="noopener noreferrer">中文填写步骤</a><a href="https://www.customs.go.jp/english/summary/passenger.htm" target="_blank" rel="noopener noreferrer">日本海关入境须知</a></div>
 </section>
 <section id="rail"><h2>JR Pass 怎么买</h2><p class="sub">按一名成人、普通车厢、不自驾、现有行程计算。金额均为日元。</p>
 <div class="ticket"><small>建议预购 · 连续 4 天</small><h3>札幌－登别区域铁路周游券</h3><div class="cost">¥10,000 <small>车站购买 ¥11,000</small></div>
@@ -270,11 +294,14 @@ dialog::backdrop{background:#10294388}
 <div class="sources"><a href="https://www.jrhokkaido.co.jp/global/cn/ticket/railpass/index.html" target="_blank" rel="noopener noreferrer">JR 北海道 · 票价与范围</a><a href="https://www.japan-guide.com/e/e6705.html" target="_blank" rel="noopener noreferrer">小樽普通票价参考</a><a href="https://www.japan-guide.com/e/e2435.html" target="_blank" rel="noopener noreferrer">机场票价参考</a></div>
 <h3>从购票到上车，按这个顺序</h3>
 <label class="task"><input type="checkbox" data-key="hk-prep-account"><span><strong>现在注册 JR 东日本在线预订系统</strong><span>选择 JR-EAST Train Reservation 中文站。姓名按护照录入，准备境外支付卡、银行验证方式与能收到验证码的手机号。持非日本护照的外籍旅客可买这张区域券。确认付款币种和取消手续费。</span></span></label>
-<label class="task"><input type="checkbox" data-key="hk-prep-buy"><span><strong>12 月 31 日起查区域券，开始日选 1 月 31 日</strong><span>按官网提前一个月、日本 10:00 即北京时间 09:00 开售。选择「札幌-登别区域铁路周游券」成人 1 张，连续使用至 2 月 3 日。签证仍在审理时可先查余量和退改规则，愿意承担退票费用再付款。</span></span></label>
+<div class="sources"><a href="https://www.eki-net.com/zh-CHS/jreast-train-reservation/Top/Index" target="_blank" rel="noopener noreferrer">注册或登录 JR 东日本</a><a href="https://www.jrhokkaido.co.jp/global/cn/ticket/railpass/index.html" target="_blank" rel="noopener noreferrer">核对周游券范围</a></div>
+<label id="jr-buy" class="task"><input type="checkbox" data-key="hk-prep-buy"><span><strong>12 月 31 日起查区域券，开始日选 1 月 31 日</strong><span>按官网提前一个月、日本 10:00 即北京时间 09:00 开售。选择「札幌-登别区域铁路周游券」成人 1 张，连续使用至 2 月 3 日。签证仍在审理时可先查余量和退改规则，愿意承担退票费用再付款。</span></span></label>
+<p class="extra">进入中文站，先选「购买周游券」，再查 Sapporo-Noboribetsu Area Pass。</p><div class="sources"><a href="https://www.eki-net.com/zh-CHS/jreast-train-reservation/Top/Index" target="_blank" rel="noopener noreferrer">购买周游券 / 预约座位</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-outseat"><span><strong>1 月 2 日起查 2 月 2 日札幌至登别</strong><span>北京时间 09:00 起，选择「使用铁路周游券预约指定席」，查询 札幌 Sapporo 至 登別 Noboribetsu，目标约 10 点出发。选停靠登别的北斗或铃兰普通车指定席。核对是否已关联周游券，避免重复购买全价车票。</span></span></label>
 <label class="task"><input type="checkbox" data-key="hk-prep-backseat"><span><strong>1 月 3 日起查 2 月 3 日登别至札幌</strong><span>同样北京时间 09:00 起，按温泉巴士到站时间往后留至少 30 分钟，再选返程特急。两段都要有预约完成记录。若换乘没有足够余量，选更晚一班。</span></span></label>
 <div class="sources"><a href="https://www.eki-net.com/zh-CHS/jreast-train-reservation/Top/Index" target="_blank" rel="noopener noreferrer">JR 东日本中文订票</a><a href="https://www.jrhokkaido.co.jp/global/cn/ticket/reservation/index.html" target="_blank" rel="noopener noreferrer">开售与取票规则</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-collect"><span><strong>到日本后取实体券和两张指定席票</strong><span>在新千岁机场站或札幌站出示护照原件、预订确认邮件和会员编号，带上付款实体卡。找有护照识别的售票机或人工窗口。最迟 1 月 30 日办好，核对券面 1/31 至 2/3，以及两张座位票上的日期、方向、车厢和座号。旅行社兑换券另查其取票期限。</span></span></label>
+<div class="sources"><a href="https://www.jrhokkaido.co.jp/global/pdf/cn-reservation.pdf" target="_blank" rel="noopener noreferrer">取票地点 PDF</a><a href="https://www.jrhokkaido.co.jp/global/pdf/cn-tr-machine.pdf" target="_blank" rel="noopener noreferrer">领取指定席票图解 PDF</a></div>
 <p>持券日过自动闸机只放<b>周游券本券</b>，出闸后取回。指定席票用于找座位。登别特急全车指定席，提前领座位票；不要靠刷 IC 卡去登别。误车或停运先找站员重新安排，不自行换乘另一班的指定座位。</p>
 <blockquote lang="ja">札幌・登別エリアパスを受け取りたいです。2月2日の札幌から登別までと、2月3日の帰りの指定席もお願いします。</blockquote>
 <p>这句话给车站窗口看，请工作人员帮你取区域券和登别往返指定席。</p>
@@ -283,7 +310,7 @@ dialog::backdrop{background:#10294388}
 <h3>1/29、2/5　机场与札幌</h3>
 <p>跟着「JR / 鉄道」走到新千歳空港駅。坐往札幌方向的快速 Airport 等列车，自由席用现金买普通乘车券或刷交通卡。4 号车是收费指定席，没另买座位票请按屏幕标识去自由席。回程从札幌乘往「新千歳空港」的车，坐到机场终点。</p>
 <label class="task"><input type="checkbox" data-key="hk-prep-ic"><span><strong>决定交通卡，准备充值现金</strong><span>已有可用 Suica、ICOCA 等互通卡就带上。没有就到站问能否购买 Kitaca，或直接买纸票。准备日元纸币充值。卡和纸票二选一进出闸，区域券有效期内乘适用 JR 路段别再刷卡扣费。</span></span></label>
-<div class="sources"><a href="https://www.jrhokkaido.co.jp/global/english/travel/airport.html" target="_blank" rel="noopener noreferrer">机场列车与车厢</a><a href="https://www.jrhokkaido.co.jp/global/english/ticket/kitaca/index.html" target="_blank" rel="noopener noreferrer">Kitaca 使用范围</a></div>
+<div class="sources"><a href="https://www.jrhokkaido.co.jp/global/english/travel/airport.html" target="_blank" rel="noopener noreferrer">机场列车与车厢</a><a href="https://www.jrhokkaido.co.jp/global/english/ticket/kitaca/index.html" target="_blank" rel="noopener noreferrer">Kitaca 使用范围</a><a href="https://japantravel.navitime.com/zh-cn/area/jp/route/" target="_blank" rel="noopener noreferrer">日本换乘查询</a><a href="https://www.jrhokkaido.co.jp/global/cn/train/index.html" target="_blank" rel="noopener noreferrer">JR 路线图与时刻表</a></div>
 <h3>1/30、2/4　札幌市内</h3>
 <p>北口酒店步行到札幌站。地下通道「チ・カ・ホ」可走到大通，地铁南北线「さっぽろ」到「大通」一站，再到「すすきの」一站。坐得少按次付，出行多再在售票机比较地铁一日券。2 月 4 日为冰雪节首日，保留中午回酒店休息的时间。</p>
 <div class="sources"><a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener noreferrer">札幌冰雪节公告</a></div>
@@ -300,13 +327,14 @@ dialog::backdrop{background:#10294388}
 <h3>2/2、2/3　登别温泉住一晚</h3>
 <label class="task"><input type="checkbox" data-key="hk-prep-onsenbus"><span><strong>保存道南巴士时刻表，核对车头终点</strong><span>JR「登別駅」出来找 N1。先问车是否经过 N13「第一滝本前」，直达可先寄小包。只到 N11「登別温泉」就下车步行或向旅馆问路。返程看往「登別駅前」方向，留足换车时间。</span></span></label>
 <p>现行表中 NA、NB 为前门上车预付，成人 450 日元；NC、ND 为中门上车取整理券、下车按显示金额付费。上车先看标志，备 1,000 日元纸币和硬币。不要假定每班都收交通卡。</p>
-<div class="sources"><a href="https://www.donanbus.co.jp/kougai/" target="_blank" rel="noopener noreferrer">道南巴士 · 第 2 项</a><a href="https://www.donanbus.co.jp/cms/wp-content/uploads/2026/09/2_R8.10.1_noboribetsu.pdf" target="_blank" rel="noopener noreferrer">登别站时刻表 PDF</a><a href="https://takimotokan.co.jp/en/access/" target="_blank" rel="noopener noreferrer">第一滝本館交通</a></div>
+<div class="sources"><a href="https://www.donanbus.co.jp/kougai/" target="_blank" rel="noopener noreferrer">道南巴士 · 第 2 项</a><a href="https://www.donanbus.co.jp/cms/wp-content/uploads/2026/09/2_R8.10.1_noboribetsu.pdf" target="_blank" rel="noopener noreferrer">登别站时刻表 PDF</a><a href="https://takimotokan.co.jp/zh-hans/access/" target="_blank" rel="noopener noreferrer">第一滝本館交通</a></div>
 </section>
 <section id="hk"><h2>广州到香港，第一次坐国际航班</h2><p class="sub">去程 1 月 28 日从广州出发。以下时间均为广州、香港时间 UTC+8，直到飞机抵达日本。</p>
 <label class="task"><input type="checkbox" data-key="hk-prep-hsr"><span><strong>在 12306 核验乘车人和证件</strong><span>查广州东或广州南至香港西九龙。选出发站时看清车票，给天河到车站和安检留余量。若按含乘车日 15 天预售，1 月 14 日起查 1 月 28 日的车，1 月 23 日起查 2 月 6 日的车。以 12306 实际起售提醒为准，如有候补选项，按需要申请。</span></span></label>
 <p>带购票时使用的证件原件和过关证件。到西九龙后按指示办内地出境和香港入境，收好入境凭条。前往东涌可步行到九龙站乘东涌线，住机场附近则查机场快线、接驳或出租车。先下载香港酒店中英文地址和到店路线。</p>
-<div class="sources"><a href="https://www.12306.cn/index/" target="_blank" rel="noopener noreferrer">铁路 12306</a><a href="https://www.highspeed.mtr.com.hk/tc/ticket/ticket-purchase.html" target="_blank" rel="noopener noreferrer">香港高铁购票</a><a href="https://www.highspeed.mtr.com.hk/tc/guide/carriage-of-luggage.html" target="_blank" rel="noopener noreferrer">跨境高铁行李限额</a></div>
+<div class="sources"><a href="https://www.12306.cn/index/" target="_blank" rel="noopener noreferrer">铁路 12306</a><a href="https://www.highspeed.mtr.com.hk/tc/ticket/ticket-purchase.html" target="_blank" rel="noopener noreferrer">香港高铁购票</a><a href="https://www.highspeed.mtr.com.hk/tc/guide/carriage-of-luggage.html" target="_blank" rel="noopener noreferrer">跨境高铁行李限额</a><a href="https://apps.apple.com/cn/app/id564818797" target="_blank" rel="noopener noreferrer">12306 · iPhone</a><a href="https://www.mtr.com.hk/ch/customer/services/airport_express_index.html" target="_blank" rel="noopener noreferrer">香港机场快线</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-outbound"><span><strong>核对香港航空两程的票规</strong><span>打开香港航空或原购票渠道，确认护照拼音、日期、航班、航站楼、托运件数和重量、手提尺寸和重量、票改通知、餐食及值机截止时间。需要加购行李或特殊餐就提前处理。不要按别人的票推断自己的额度。</span></span></label>
+<div class="sources"><a href="https://www.hongkongairlines.com/" target="_blank" rel="noopener noreferrer">香港航空官网</a><a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/airport/fis/?initial" target="_blank" rel="noopener noreferrer">新千岁今日航班</a></div>
 <div class="schedule"><div><time>1/28 晚</time><span>证件装小包，手机充满电。核实车、预办退房、设两个闹钟，尽早睡。</span></div>
 <div><time>04:20</time><span>起床，04:45 到大堂。机场附近建议 05:00 前出发，住得远就更早。</span></div>
 <div><time>05:30</time><span>到香港机场 <b>T2</b>。看航班屏找 HX690 柜台，出示护照、签证和返程机票，托运行李，收好行李条。</span></div>
@@ -314,60 +342,81 @@ dialog::backdrop{background:#10294388}
 <div><time>08:30</time><span><b>HX690 香港 HKG 起飞</b>。起飞时间比登机截止时间晚，按登机牌规定提前到。</span></div>
 <div><time>14:20</time><span><b>日本时间</b>抵达新千岁 CTS。调快一小时，依次办入境审查、取行李、海关申报。箱子没到或损坏，在离开到达区前凭行李条报备。</span></div></div>
 <p>出关后按实际时间坐 JR，约 17:00 到札幌酒店是计划目标。若延误，尽早通知前台保留房间。</p>
-<div class="sources"><a href="https://www.hongkongairlines.com/" target="_blank" rel="noopener noreferrer">香港航空</a><a href="https://www.jrhokkaido.co.jp/global/english/travel/airport.html" target="_blank" rel="noopener noreferrer">机场列车与车厢</a><a href="https://www.jrhokkaido.co.jp/global/cn/travel/airport_disruption.html" target="_blank" rel="noopener noreferrer">机场线停运对策</a></div>
+<div class="sources"><a href="https://www.hongkongairlines.com/" target="_blank" rel="noopener noreferrer">香港航空</a><a href="https://www.jrhokkaido.co.jp/global/english/travel/airport.html" target="_blank" rel="noopener noreferrer">机场列车与车厢</a><a href="https://www.jrhokkaido.co.jp/global/cn/travel/airport_disruption.html" target="_blank" rel="noopener noreferrer">机场线停运对策</a><a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/airport/inter/arrival-step/" target="_blank" rel="noopener noreferrer">国际到达流程</a><a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/floormap/" target="_blank" rel="noopener noreferrer">新千岁楼层图</a></div>
 </section>
 <section id="stay"><h2>住宿、保险和独行保障</h2><p class="sub">把住哪里、谁能帮助你、万一延误如何处理，提前写在手机和一张纸上。</p>
 <label class="task"><input type="checkbox" data-key="hk-prep-hotel"><span><strong>核实三段日本住宿与现场费用</strong><span>1/29 至 2/2 札幌北口实际住 4 晚，2/2 至 2/3 登别第一滝本馆 1 晚，2/3 至 2/5 回原店 2 晚。逐单核对姓名、含餐、入住时限、付款状态，预留住宿税、入汤税及其他现场费用。</span></span></label>
 <label class="task"><input type="checkbox" data-key="hk-prep-storage"><span><strong>确认能否跨夜寄存大箱</strong><span>2/2 退房到 2/3 再入住之间，需要酒店同意。问清费用、取件时间，保留寄存凭证。若不行，提前查札幌站附近能过夜的寄存处和取件规则，或带箱到登别。</span></span></label>
 <blockquote lang="ja">2月2日にチェックアウトして、3日にまた泊まります。スーツケースを一晩預かっていただけますか。料金はいくらですか。</blockquote>
 <label class="task"><input type="checkbox" data-key="hk-prep-dinner"><span><strong>确认温泉旅馆晚餐时间、过敏和入住要求</strong><span>第一滝本館，北海道登別市登別温泉町55。电话 <a href="tel:+81143842111">0143-84-2111</a>。已含晚餐和早餐，提前确认最迟到馆时间。有食物过敏请先联系旅馆。交通延误时先联络旅馆，优先入住。</span></span></label>
-<div class="sources"><a href="https://www.route-inn.co.jp/hotel_list/hokkaido/index_hotel_id_241/" target="_blank" rel="noopener noreferrer">札幌北口酒店官网</a><a href="https://takimotokan.co.jp/en/access/" target="_blank" rel="noopener noreferrer">第一滝本館交通</a></div>
-<label class="task"><input type="checkbox" data-key="hk-prep-dining"><span><strong>确认想去的餐厅和景点是否需要预约</strong><span>逐日打开「每日行程」里的餐厅，核对分店、休息日、最后点单时间、是否接受单人预约及取消费。小樽的若鶏時代なると和札幌站前的松尾成吉思汗都留一个附近备选。冰雪节期间先问一人位，别让晚餐卡住回程。若有过敏，把食材和严重程度写成日文随身带。</span></span></label>
+<div class="sources"><a href="https://takimotokan.co.jp/zh-hans/" target="_blank" rel="noopener noreferrer">第一泷本馆中文官网</a><a href="https://takimotokan.co.jp/zh-hans/contact/" target="_blank" rel="noopener noreferrer">联系温泉旅馆</a></div>
+<div class="sources"><a href="https://www.route-inn.co.jp/hotel_list/hokkaido/index_hotel_id_241/" target="_blank" rel="noopener noreferrer">札幌北口酒店官网</a><a href="https://takimotokan.co.jp/zh-hans/access/" target="_blank" rel="noopener noreferrer">第一滝本館交通</a></div>
+<label id="restaurants" class="task"><input type="checkbox" data-key="hk-prep-dining"><span><strong>确认想去的餐厅和景点是否需要预约</strong><span>逐日打开「每日行程」里的餐厅，核对分店、休息日、最后点单时间、是否接受单人预约及取消费。小樽的若鶏時代なると和札幌站前的松尾成吉思汗都留一个附近备选。冰雪节期间先问一人位，别让晚餐卡住回程。若有过敏，把食材和严重程度写成日文随身带。</span></span></label>
+<p class="extra">松尾札幌站前店的预约页提示，1 人用餐须联系店铺。可请酒店前台帮忙打电话，别按默认的 2 人提交。</p><div class="sources"><a href="https://otaru.gr.jp/shop/wakatorijidai-naruto-honten" target="_blank" rel="noopener noreferrer">小樽なると · 营业时间</a><a href="https://www.matsuo1956.jp/shop/ekimae/" target="_blank" rel="noopener noreferrer">松尾札幌站前店</a><a href="https://booking.ebica.jp/webrsv/search/e014176601/32679" target="_blank" rel="noopener noreferrer">松尾预约说明</a><a href="tel:+81112002989">致电松尾询问一人位</a></div>
 <blockquote lang="ja">一人です。今から入れますか。どのくらい待ちますか。</blockquote>
 <p>意思是我一个人，现在有位吗？大概要等多久？</p>
 <label class="task"><input type="checkbox" data-key="hk-prep-policy"><span><strong>买覆盖全程的境外旅行险</strong><span>从离开广州当天覆盖到实际回家，确认包含香港、日本以及可能延住的天数。看境外医疗、救护转运、摔伤、航班与行李延误、取消或中断责任。重点看雪灾、已知事件和旅行警示除外条款，留好 24 小时救援电话和报案期限。</span></span></label>
+<p class="extra">美亚仅作比价入口。投保前向保险公司核实此次行程与已有旅行警示是否影响承保。</p><div class="sources"><a href="https://m-shop.aig.com.cn/product?cid=15" target="_blank" rel="noopener noreferrer">美亚旅行险 · 查条款</a><a href="https://www.japan.travel/en/plan/emergencies/" target="_blank" rel="noopener noreferrer">日本旅游局 · 遇险求助</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-contact"><span><strong>给家人留一份行程和失联处理办法</strong><span>分享航班、住宿前台、保险救援、紧急联系人和每晚报平安时间。去湖区或温泉前告知去向与预计返回时间。备份件加密，别把证件或订单二维码发到公开群。</span></span></label>
 </section>
 <section id="money"><h2>付款、电话和离线资料</h2><p class="sub">独自旅行最实用的三件备用品是现金、能上网的手机和一张不用解锁就能看的纸。</p>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-2"><span><strong>日元现金和两种支付方式</strong><span>可先准备 3万–5万日元现金作 8 天周转，分开放，另留港币给交通和突发情况。带可境外支付的实体卡和备用卡，确认额度、密码、取现费用和境外短信。刷卡优先以当地货币结算。</span></span></label>
+<div class="sources"><a href="https://www.boc.cn/sourcedb/whpj/" target="_blank" rel="noopener noreferrer">中行日元牌价</a><a href="https://www.sevenbank.co.jp/intlcard/index4.html" target="_blank" rel="noopener noreferrer">日本 Seven 银行 · 取现指南</a></div>
 <p>按本页参考价，区域券 10,000 ＋ 机场 JR 往返 2,460 ＋ 支笏湖往返和门票 3,280 ＝ <b>15,740 日元</b>。另加登别巴士、市内交通、吃饭和购物。预付部分不用再备一份现金。</p>
 <label class="task"><input type="checkbox" data-key="hk-prep-budget"><span><strong>分开算已付、到店付和应急金</strong><span>按订单逐笔记下未付房费、税费和押金，再加香港住宿与接驳、往返高铁、交通、通信和保险。日本餐饮若按每天 4,000–6,000 日元举例，8 天约 32,000–48,000 日元，按含餐和自己的消费调整。另留至少一晚临时住宿和一次改签的可用额度，别把它算进购物预算。</span></span></label>
-<label class="task"><input type="checkbox" data-key="hk-must-pack-11"><span><strong>分别解决香港和日本的上网问题</strong><span>若仍用国行 iPhone 13，优先选实体 SIM 或原卡漫游，先查手机是否支持 eSIM 再付款。日本 8 天可先按地图、翻译、消息估 10–20 GB，确认生效方式、热点、限速和 APN。香港值机时也要能联网打开电子签。</span></span></label>
+<label id="sim-card" class="task"><input type="checkbox" data-key="hk-must-pack-11"><span><strong>分别解决香港和日本的上网问题</strong><span>若仍用国行 iPhone 13，优先选实体 SIM 或原卡漫游，先查手机是否支持 eSIM 再付款。日本 8 天可先按地图、翻译、消息估 10–20 GB，确认生效方式、热点、限速和 APN。香港值机时也要能联网打开电子签。</span></span></label>
+<p class="extra">国行 iPhone 13 选 Nano-SIM。绿色按钮在京东搜索，可能要求登录验证。先看 10 天 10–20 GB 实体卡。若用量小，另可对比 b-mobile 5 GB / 10 天，先核对领取地点。这些日本套餐不一定覆盖香港。</p><div class="sources"><a class="shop" href="https://search.jd.com/Search?keyword=%E6%97%A5%E6%9C%AC%E7%94%B5%E8%AF%9D%E5%8D%A1%20%E5%AE%9E%E4%BD%93%E5%8D%A1%2010%E5%A4%A9%2020GB&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜日本实体卡</a><a href="https://www.bmobile.ne.jp/english/index5g7g.html" target="_blank" rel="noopener noreferrer">b-mobile 实体卡官网</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-sim"><span><strong>实测收短信、通话和紧急联络</strong><span>保留能收银行验证码的原号。双卡手机指定流量卡，按套餐关闭非目标卡的数据漫游和自动切换。纯流量卡可能不能打电话，提前安排语音漫游、酒店或车站求助方式。备取卡针和卡套。</span></span></label>
-<label class="task"><input type="checkbox" data-key="hk-prep-apps"><span><strong>装好应用并打开测试</strong><span>准备 12306、航司和酒店订单、地图导航、翻译、天气预警、保险和银行应用。下载日语离线翻译包及可用的离线地图，收藏两个机场、两家日本酒店、札幌站、千岁站和登别站。把常用地址截成图。</span></span></label>
+<label id="apps" class="task"><input type="checkbox" data-key="hk-prep-apps"><span><strong>装好应用并打开测试</strong><span>准备 12306、航司和酒店订单、地图导航、翻译、天气预警、保险和银行应用。下载日语离线翻译包及可用的离线地图，收藏两个机场、两家日本酒店、札幌站、千岁站和登别站。把常用地址截成图。</span></span></label>
+<p class="extra">前三个为中国区 App Store 链接。抵日前在翻译应用内下载中文和日文，试一下断网翻译。</p><div class="sources"><a href="https://apps.apple.com/cn/app/id585027354" target="_blank" rel="noopener noreferrer">Google 地图</a><a href="https://apps.apple.com/cn/app/id1514844618" target="_blank" rel="noopener noreferrer">苹果翻译</a><a href="https://apps.apple.com/cn/app/id858357174" target="_blank" rel="noopener noreferrer">Safety tips 防灾</a><a href="https://japantravel.navitime.com/zh-cn/area/jp/route/" target="_blank" rel="noopener noreferrer">日本换乘网页版</a></div>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-15"><span><strong>建一个旅行离线文件夹，再打印一张应急纸</strong><span>存机票、酒店、保险、车票确认、两地接驳时刻表和本页。另存护照资料页用于遗失补办。纸上写酒店日文地址、电话、家人和保险救援号。开飞行模式试读，私人网站首次访问及重新登录仍要网络。电子签须现场联网展示。</span></span></label>
 </section>
 <section id="pack"><h2>冬季行李，照着装箱</h2><p class="sub">按中途洗一次衣服估算。把当天穿的也算进数量，先量箱子，再决定带多少。</p>
+<div class="browse"><strong>按需要选购</strong>
+<p>品牌官网可看款式和规格，部分是海外页面。绿色按钮在京东搜索所列关键词，可能需要登录或验证。下单前确认尺码、型号、卖家、到货日与退换条件。</p>
+<div class="jump"><a href="#boots">雪地靴</a><a href="#grips">防滑鞋套</a><a href="#sim-card">上网卡</a><a href="#plugs">转换头</a></div></div>
 <h3>穿在身上，广州出发时分层收纳</h3>
-<label class="task"><input type="checkbox" data-key="hk-must-pack-3"><span><strong>防水防滑鞋 1 双</strong><span>鞋底深纹、脚趾有活动空间，穿着厚袜先走半天磨合。落地前换好，别穿光滑平底鞋上冰面。</span></span></label>
+<label id="boots" class="task"><input type="checkbox" data-key="hk-must-pack-3"><span><strong>防水防滑鞋 1 双</strong><span>鞋底深纹、脚趾有活动空间，穿着厚袜先走半天磨合。落地前换好，别穿光滑平底鞋上冰面。</span></span></label>
+<p class="extra">先试迪卡侬 Quechua SH500 防水雪地靴。也可对比 Columbia SAPLAND 防水款的鞋底与尺码。穿厚袜试走，鞋底花纹深也要防冰滑。</p><div class="sources"><a href="https://www.decathlon.co.uk/p/men-s-waterproof-snow-boots-sh500-black/335920/c382c382c242m8665669" target="_blank" rel="noopener noreferrer">迪卡侬 SH500 · 男款</a><a href="https://www.columbiasports.co.jp/shop/g/gYU9626010----5000/?g_search=1" target="_blank" rel="noopener noreferrer">Columbia SAPLAND · 日本官网</a><a class="shop" href="https://search.jd.com/Search?keyword=%E8%BF%AA%E5%8D%A1%E4%BE%AC%20SH500%20%E9%98%B2%E6%B0%B4%20%E9%9B%AA%E5%9C%B0%E9%9D%B4&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜 SH500</a></div>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-5"><span><strong>贴身排汗层 2–3 套，中层 1–2 件，外套 1 件</strong><span>贴身用速干或羊毛，外加抓绒或轻羽绒和挡风防雪外套。下身备保暖打底 2 条、长裤 2 条，其中一条挡风防泼水。室内暖气强，能随时脱一层最方便。</span></span></label>
+<p class="extra">市内走走停停可看优衣库 HEATTECH，出汗多时优先用运动排汗内层。抓绒中层可看迪卡侬 MH100。</p><div class="sources"><a href="https://www.uniqlo.com/jp/ja/men/innerwear/heattech" target="_blank" rel="noopener noreferrer">优衣库 HEATTECH · 男款</a><a href="https://www.uniqlo.com/jp/ja/women/innerwear/heattech" target="_blank" rel="noopener noreferrer">HEATTECH · 女款</a><a class="shop" href="https://search.jd.com/Search?keyword=%E8%BF%AA%E5%8D%A1%E4%BE%AC%20MH100%20%E6%8A%93%E7%BB%92%E8%A1%A3&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜 MH100 抓绒</a></div>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-6"><span><strong>护耳帽、围脖、防水手套</strong><span>各 1 件或 1 双。手套可加触屏内衬。雪面反光强，带太阳镜和防晒霜，隐形眼镜用户带备用框架眼镜。</span></span></label>
+<div class="sources"><a href="https://www.sealskinz.com/products/waterproof-all-weather-insulated-glove" target="_blank" rel="noopener noreferrer">Sealskinz Kelling 防水手套</a><a class="shop" href="https://search.jd.com/Search?keyword=%E8%BF%AA%E5%8D%A1%E4%BE%AC%20%E6%BB%91%E9%9B%AA%E6%89%8B%E5%A5%97%20%E9%98%B2%E6%B0%B4%20%E4%BF%9D%E6%9A%96&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜防水手套</a><a class="shop" href="https://search.jd.com/Search?keyword=%E6%8A%93%E7%BB%92%20%E6%8A%A4%E8%80%B3%E5%B8%BD%20%E5%9B%B4%E8%84%96&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜护耳帽和围脖</a></div>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-7"><span><strong>厚袜 4–5 双、内衣裤 4–5 套</strong><span>每天小包放一双干袜。睡衣按需要带，备洗衣袋、少量洗衣用品和湿衣密封袋，2 月 3 日回札幌洗衣。</span></span></label>
+<p class="extra">以 Darn Tough Hiker 中厚缓冲款为例，袜筒高过鞋口即可。鞋里已经很挤就别叠穿两双。</p><div class="sources"><a href="https://darntough.com/products/mens-merino-wool-hiker-boot-midweight-hiking-socks" target="_blank" rel="noopener noreferrer">Darn Tough 徒步袜 · 男款</a><a href="https://darntough.com/products/womens-merino-wool-hiker-boot-midweight-hiking-socks" target="_blank" rel="noopener noreferrer">徒步袜 · 女款</a><a class="shop" href="https://search.jd.com/Search?keyword=%E7%BE%8E%E5%88%A9%E5%A5%B4%E7%BE%8A%E6%AF%9B%20%E4%B8%AD%E5%8E%9A%20%E5%BE%92%E6%AD%A5%E8%A2%9C&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜中厚羊毛袜</a></div>
 <h3>贴身小包，不交给托运柜台</h3>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-0"><span><strong>护照原件、签证展示入口和登机资料</strong><span>护照装防水袋随身带，出入境时取用方便。备纸质航班、住宿和返程证明，另备一张近期证件照。</span></span></label>
+<div class="sources"><a class="shop" href="https://search.jd.com/Search?keyword=%E6%97%85%E8%A1%8C%20%E9%98%B2%E6%B0%B4%20%E6%8A%A4%E7%85%A7%E6%94%B6%E7%BA%B3%E8%A2%8B&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜防水证件袋</a></div>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-1"><span><strong>购票和过关证件原件</strong><span>按通关方案备身份证、护照及适用的港澳通行证和签注。贵重物品、银行卡、少量现金分开放。</span></span></label>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-8"><span><strong>手机、充电器、两根充电线</strong><span>手机放外套内袋保温，别和暖宝宝直接贴在一起。充电线分别放随身包和备用袋。</span></span></label>
-<label class="task"><input type="checkbox" data-key="hk-must-pack-9"><span><strong>日本和香港分别核对插头</strong><span>北海道 100V、50Hz，常见 A 型两扁脚；香港常见 G 型英标三方脚。标有 100–240V 的充电器按插脚配转换头。转换头不变电压，单电压 220V 电器留家里。</span></span></label>
+<p class="extra">若用 iPhone 13，手机端是 Lightning，另一头看充电器接口。下面示例配 USB-C 充电头。</p><div class="sources"><a href="https://www.apple.com.cn/shop/product/muq93fe/a" target="_blank" rel="noopener noreferrer">苹果官网 · USB-C 转闪电线</a><a class="shop" href="https://search.jd.com/Search?keyword=%E8%8B%B9%E6%9E%9C%20MFi%20USB-C%20%E8%BD%AC%20Lightning%20%E6%95%B0%E6%8D%AE%E7%BA%BF&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜 MFi 线</a></div>
+<label id="plugs" class="task"><input type="checkbox" data-key="hk-must-pack-9"><span><strong>日本和香港分别核对插头</strong><span>北海道 100V、50Hz，常见 A 型两扁脚；香港常见 G 型英标三方脚。标有 100–240V 的充电器按插脚配转换头。转换头不变电压，单电压 220V 电器留家里。</span></span></label>
+<p class="extra">按需选公牛或绿联。已有两扁脚宽电压充电器，去日本通常可直接用。需要接地的设备须保留接地。</p><div class="sources"><a href="https://www.japan.travel/en/plan/plug-and-electricity/" target="_blank" rel="noopener noreferrer">日本旅游局 · 插头图示</a><a class="shop" href="https://search.jd.com/Search?keyword=%E5%85%AC%E7%89%9B%20%E9%A6%99%E6%B8%AF%20%E8%8B%B1%E6%A0%87%20%E8%BD%AC%E6%8D%A2%E6%8F%92%E5%A4%B4&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜香港英标转换头</a><a class="shop" href="https://search.jd.com/Search?keyword=%E7%BB%BF%E8%81%94%20%E6%97%A5%E6%9C%AC%20%E4%B8%A4%E6%89%81%E8%84%9A%20%E8%BD%AC%E6%8D%A2%E6%8F%92%E5%A4%B4&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜日本两扁脚转换头</a></div>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-10"><span><strong>充电宝和备用锂电池只随身带</strong><span>最省事是带 1 个容量标记清晰、完好且不超过 100Wh 的充电宝。单独保护端口，不托运、不放头顶行李架，飞行中不用它充电，也不给它充电。登机口临时托运小箱时先取出。出发前再查航司规则。</span></span></label>
+<p class="extra">日常导航可参考安克 10,000 mAh 机型。优先选机身上有清晰 Wh 和认证标识的正规渠道产品，出发前按具体型号和批次查召回。</p><div class="sources"><a href="https://www.anker.com/products/a1664-maggo-10000mah-power-bank" target="_blank" rel="noopener noreferrer">Anker MagGo 10K Slim · 参数</a><a class="shop" href="https://search.jd.com/Search?keyword=%E5%AE%89%E5%85%8B%2010000mAh%20%E5%85%85%E7%94%B5%E5%AE%9D%203C&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜 1 万毫安时充电宝</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-spare"><span><strong>一套替换内衣、薄保暖层和一天必需品</strong><span>托运行李晚到也能过夜。带口罩、纸巾、空水瓶、耳机、笔、眼镜和少量合规零食。过安检前倒空水，入境前吃完不确定能否携带的食品。</span></span></label>
 <h3>托运行李和每天出门的小物</h3>
-<label class="task"><input type="checkbox" data-key="hk-must-pack-4"><span><strong>可拆防滑鞋套 1 副</strong><span>出门前试装，带尖齿的放保护袋并核对高铁和航空安检，拿不准就在日本买。只在结冰路面按需使用，进车站、室内和上车前取下。</span></span></label>
+<label id="grips" class="task"><input type="checkbox" data-key="hk-must-pack-4"><span><strong>可拆防滑鞋套 1 副</strong><span>出门前试装，带尖齿的放保护袋并核对高铁和航空安检，拿不准就在日本买。只在结冰路面按需使用，进车站、室内和上车前取下。</span></span></label>
+<p class="extra">城市步行可看 Yaktrax Walk 钢圈款，或同时包住前掌和后跟的短钉鞋套。按冬靴外部尺寸选。</p><div class="sources"><a href="https://yaktrax.com/products/walk-traction-device" target="_blank" rel="noopener noreferrer">Yaktrax Walk 官网</a><a class="shop" href="https://search.jd.com/Search?keyword=Yaktrax%20Walk%20%E9%98%B2%E6%BB%91%E9%9E%8B%E5%A5%97&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜 Yaktrax Walk</a><a class="shop" href="https://search.jd.com/Search?keyword=%E5%86%B0%E9%9B%AA%E8%B7%AF%E9%9D%A2%20%E9%98%B2%E6%BB%91%E9%9E%8B%E5%A5%97%20%E5%89%8D%E6%8E%8C%20%E5%90%8E%E8%B7%9F&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜城市防滑鞋套</a></div>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-13"><span><strong>润唇膏、护手霜、护肤和洗漱用品</strong><span>带牙刷牙膏、防晒、梳子、剃须或经期用品等个人必需品。随身液体、凝胶、膏霜通常每个容器不超过 100 mL，放进一个不超过 1 L 的可封透明袋。大瓶剩一点也按瓶身容量算。</span></span></label>
+<p class="extra">带平时用惯的即可。若需补买，可参考珂润润唇膏和 50 g 护手霜，敏感肌先核对成分。</p><div class="sources"><a href="https://www.kao-kirei.com/ja/item/kbb/curel/4901301251589/" target="_blank" rel="noopener noreferrer">珂润润唇膏 · 花王官网</a><a href="https://www.kao-kirei.com/ja/item/kbb/curel/4901301336262/" target="_blank" rel="noopener noreferrer">珂润护手霜 · 花王官网</a><a class="shop" href="https://search.jd.com/Search?keyword=%E7%8F%82%E6%B6%A6%20%E6%B6%A6%E5%94%87%E8%86%8F%20%E6%8A%A4%E6%89%8B%E9%9C%9C&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜珂润</a></div>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-14"><span><strong>防雪罩或小伞、防水袋、暖宝宝</strong><span>带 2–3 个密封袋收湿物和电子设备，另备垃圾袋、购物袋、行李牌。暖宝宝到当地补充，隔衣使用，睡觉时取下。</span></span></label>
+<div class="sources"><a class="shop" href="https://search.jd.com/Search?keyword=%E6%88%B7%E5%A4%96%20%E9%98%B2%E6%B0%B4%E6%94%B6%E7%BA%B3%E8%A2%8B%20%E6%97%85%E8%A1%8C%20%E5%B9%B2%E6%B9%BF%E5%88%86%E7%A6%BB&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜干湿分离袋</a><a class="shop" href="https://search.jd.com/Search?keyword=%E6%97%85%E8%A1%8C%20%E7%94%B5%E5%AD%90%E8%A1%8C%E6%9D%8E%E7%A7%A4%20%E6%89%8B%E6%8F%90&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜行李秤</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-bagsize"><span><strong>连轮子和把手量箱，装好后称重</strong><span>港铁公布的跨境高铁成人行李合计上限 20 kg，每件长宽高之和不超过 130 cm。再查香港航空订单，两套规则分别满足。为返程购物留重量，刀具、喷雾、打火机、易燃品和受限电池不要凭经验带。</span></span></label>
 <div class="sources"><a href="https://www.highspeed.mtr.com.hk/tc/guide/carriage-of-luggage.html" target="_blank" rel="noopener noreferrer">跨境高铁行李限额</a><a href="https://www.cad.gov.hk/english/packing_tips.html" target="_blank" rel="noopener noreferrer">香港民航处 · 行李安检</a><a href="https://www.hongkongairlines.com/" target="_blank" rel="noopener noreferrer">香港航空</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-nightbag"><span><strong>单独准备登别一晚包</strong><span>2 月 1 日晚装好护照、钱包、周游券及两张座位票、旅馆确认单、药品、充电、内衣袜、次日衣物和洗漱品。大箱寄存前再核对一次，不把贵重物品留在箱里。</span></span></label>
+<p class="extra">已有双肩包先试装，能装下一晚用品即可。需要补买时再看 20 L 左右的日用款。</p><div class="sources"><a class="shop" href="https://search.jd.com/Search?keyword=%E8%BF%AA%E5%8D%A1%E4%BE%AC%20NH100%2020L%20%E8%83%8C%E5%8C%85&amp;enc=utf-8" target="_blank" rel="noopener noreferrer">京东搜 NH100 20 L 背包</a></div>
 </section>
 <section id="health"><h2>药品、海关和雪地安全</h2><p class="sub">个人药物提前按成分核对。遇到意外先找安全地点，再处理行程和费用。</p>
 <label class="task"><input type="checkbox" data-key="hk-must-pack-12"><span><strong>常用药原包装、处方和急救小袋</strong><span>带日常必需药、创可贴、磨脚贴、体温计。保留药盒、成分、剂量与医生处方或英文说明。慢病药随身带，提前问医生跨时区和延误时的用药安排。</span></span></label>
 <label class="task"><input type="checkbox" data-key="hk-prep-medicine"><span><strong>按药物通用名查日本入境限制</strong><span>有些感冒药、止咳药、安眠镇静药、强效止痛药及注意力相关药物可能含受限成分。即使有处方也可能需要事前许可或禁止携带。成分不明先问日本主管机关，不自行停用处方药，不替人带药。</span></span></label>
 <label class="task"><input type="checkbox" data-key="hk-prep-food"><span><strong>清空箱子里容易被查扣的东西</strong><span>最简单是别带肉干、肉肠、带肉调料包、生鲜果蔬、植物种子。入境日本和返回内地都查食品及动植物检疫要求。别替陌生人捎包。对申报内容有疑问，先走咨询或申报通道。</span></span></label>
-<div class="sources"><a href="https://www.ncd.mhlw.go.jp/en/application2.html" target="_blank" rel="noopener noreferrer">日本厚生劳动省 · 管制药品</a><a href="https://www.customs.go.jp/english/summary/passenger.htm" target="_blank" rel="noopener noreferrer">日本海关入境须知</a></div>
+<div class="sources"><a href="https://www.ncd.mhlw.go.jp/en/application2.html" target="_blank" rel="noopener noreferrer">日本厚生劳动省 · 管制药品</a><a href="https://www.customs.go.jp/english/summary/passenger.htm" target="_blank" rel="noopener noreferrer">日本海关入境须知</a><a href="https://www.maff.go.jp/aqs/" target="_blank" rel="noopener noreferrer">动物检疫</a><a href="https://www.maff.go.jp/pps/" target="_blank" rel="noopener noreferrer">植物检疫</a></div>
 <h3>一个人走雪地时</h3>
 <p>小步、脚掌平落，双手尽量空出来。斑马线、车站门口、坡道和压实的雪特别滑。避开屋檐落雪区和封闭步道，不踏湖冰，不跨地狱谷护栏。衣袜湿了尽早换，发抖不止、麻木或走不稳就进室内求助。</p>
 <p>地铁和 JR 看站名、方向和车厢号码。等下车的人先走，车内静音，背包拿到身前。温泉先洗净身体，浴池内通常不穿泳衣，毛巾留在池外，浴场不拍照。酒后或身体不适先别泡，独自泡汤时间短些。</p>
 <label class="task"><input type="checkbox" data-key="hk-prep-storm"><span><strong>出发前 72 小时和每天早晨看两处信息</strong><span>看日本气象厅和 JR 运行实况。暴雪停运时留在室内，通知酒店和家人，再问站员替代方案。地震先护头避开玻璃，按现场指引撤离，不乘电梯；在沿海感到强震或持续晃动就尽快往高处避难，留意海啸警报。</span></span></label>
-<div class="sources"><a href="https://www.jma.go.jp/bosai/map.html" target="_blank" rel="noopener noreferrer">日本气象厅预警</a><a href="https://www3.jrhokkaido.co.jp/webunkou/index_en.html" target="_blank" rel="noopener noreferrer">JR 运行实况</a><a href="https://sapporo.china-consulate.gov.cn/chn/" target="_blank" rel="noopener noreferrer">驻札幌总领馆</a></div>
+<div class="sources"><a href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener noreferrer">日本气象厅预警</a><a href="https://www3.jrhokkaido.co.jp/webunkou/index_en.html" target="_blank" rel="noopener noreferrer">JR 运行实况</a><a href="https://sapporo.china-consulate.gov.cn/chn/" target="_blank" rel="noopener noreferrer">驻札幌总领馆</a><a href="https://tenki.jp/forecast/1/2/1400/1100/" target="_blank" rel="noopener noreferrer">札幌天气预报</a><a href="https://apps.apple.com/cn/app/id858357174" target="_blank" rel="noopener noreferrer">Safety tips · iPhone</a></div>
 </section>
 <section id="help"><h2>紧急联络和求助日语</h2><p class="sub">把这一页截屏。电话卡不能通话时，直接请酒店前台、车站人员或附近商店代拨。</p>
 <div class="phones"><a href="tel:110"><b>110</b>日本报警</a><a href="tel:119"><b>119</b>日本急救、火警</a><a href="tel:118"><b>118</b>日本海上事故</a><a href="tel:999"><b>999</b>香港紧急求助</a></div>
@@ -394,6 +443,7 @@ dialog::backdrop{background:#10294388}
 <p>到新千岁国际出发区后，<b>把需要退税的商品和箱子留在身边</b>。按机场指示在退税终端或符合条件时用 Visit Japan Web 办理海关确认。若提示查验，先带商品去指定地点。完成后再托运，按店铺的退款方式查收。</p>
 <div class="sources"><a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener noreferrer">日本观光厅 · 退税新规</a><a href="https://services.digital.go.jp/zh-cmn-hans/visit-japan-web/news/20261102-01" target="_blank" rel="noopener noreferrer">新千岁在线退税说明</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-homeward"><span><strong>2 月 4 日晚完成打包并确认返程交通</strong><span>查 HX691 航变、行李余量、JR 运行和机场巴士。暴雪预警时提前 30–60 分钟或更多，不能只依赖机场巴士，公路也会停运。备好航司联系渠道，遇中断尽早申请改签。</span></span></label>
+<div class="sources"><a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/airport/fis/?initial" target="_blank" rel="noopener noreferrer">新千岁航班实况</a><a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/airport/inter/departure-step/" target="_blank" rel="noopener noreferrer">国际出发流程</a><a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/floormap/" target="_blank" rel="noopener noreferrer">机场楼层图</a><a href="https://www3.jrhokkaido.co.jp/webunkou/index_en.html" target="_blank" rel="noopener noreferrer">JR 运行实况</a></div>
 <div class="schedule"><div><time>09:00</time><span>札幌北口退房，查房间、保险箱、插座和寄存处。步行去札幌站。</span></div>
 <div><time>09:40 左右</time><span>按现场班次乘机场列车。区域券已到期，另买票或刷 IC 卡。机场到站后先找国际出发区。</span></div>
 <div><time>11:40 前</time><span>若在国内线用餐，最晚这时动身去国际楼。需要退税或遇延误就跳过采购和午餐。</span></div>

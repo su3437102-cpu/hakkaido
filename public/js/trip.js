@@ -54,6 +54,18 @@ function nav(s){
  return '<a class="nav" href="https://www.google.com/maps/'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(s.title)+(search?' 搜索':' 导航')+'">'+icon('nav')+(search?'搜索':'导航')+'</a>';
 }
 const located=s=>Number.isFinite(s.point?.lat)&&Number.isFinite(s.point?.lng);
+const diningLabels={
+ horyu:'APIA 商场官网', hotei:'商场店铺页', naruto:'小樽观光协会介绍',
+ daio:'登别观光协会介绍', fukuan:'登别观光协会', ramen:'机场餐厅目录',
+ kitakaro:'北菓楼门店', kushistation:'串鸟门店', kushisouth:'串鸟门店',
+ sama:'SAMA 门店', samamaruyama:'SAMA 门店', ippin:'分店与营业时间'
+};
+function restaurantLinks(s){
+ if(!s.chosen || !s.point?.source?.startsWith('https://'))return '';
+ const label=diningLabels[s.chosen]||'餐厅官网';
+ const contact=s.chosen==='matsuo'?'<a href="tel:+81112002989">电话问一人位</a>':'';
+ return '<div class="dining-links"><a href="'+esc(s.point.source)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'+contact+'</div>';
+}
 function renderStop(s,i){
  const transport=s.transport||(s.mode==='rail'&&day.id==='eve'?'高铁 · 车次待定':modes[s.mode]);
  const modeIcon=paths[s.mode]?s.mode:s.mode==='metro'?'rail':'bus';
@@ -64,7 +76,7 @@ function renderStop(s,i){
  '<article><button class="number" aria-label="第 '+(i+1)+' 站完成" aria-pressed="'+done+'">'+(done?icon('check'):i+1)+'</button>'+
  '<div class="line"><time>'+esc(s.time)+'</time>'+(located(s)?'<button class="locate">'+icon('pin')+'看地图</button>':'')+'</div>'+
  '<h2>'+esc(s.title)+'</h2>'+(s.point?'<div class="place"><span>'+esc(s.point.query)+'</span>'+nav(s)+'</div>':'')+
- (s.note?'<p>'+esc(s.note)+'</p>':'')+alternatives+'</article></li>';
+ (s.note?'<p>'+esc(s.note)+'</p>':'')+alternatives+restaurantLinks(s)+'</article></li>';
 }
 function render(){
  rows=makeRows();

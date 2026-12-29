@@ -87,3 +87,29 @@ test('the online and offline preparation guides share the same checklist and cha
   assert.match(page, /HX690 香港 HKG/);
   assert.match(page, /HX691 新千岁 15:20/);
 });
+
+test('preparation links keep shopping separate from checkboxes and use direct official destinations', async () => {
+  const page = await readFile(new URL('../public/prepare.html', import.meta.url), 'utf8');
+  const links = [...page.matchAll(/<a\b([^>]*?)href="([^"]+)"([^>]*)>/g)];
+  const targets = new Set([...page.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
+  const domains = new Set();
+  for (const [, before, href, after] of links) {
+    if (href.startsWith('#')) assert.ok(targets.has(href.slice(1)), href);
+    if (!href.startsWith('https:')) continue;
+    const url = new URL(href.replaceAll('&amp;', '&'));
+    assert.match(after, /target="_blank" rel="noopener noreferrer"/);
+    domains.add(url.hostname);
+    if (before.includes('class="shop"')) {
+      assert.equal(url.hostname, 'search.jd.com');
+      assert.ok(url.searchParams.get('keyword')?.trim());
+    }
+  }
+  for (const domain of ['www.12306.cn','www.eki-net.com','services.digital.go.jp',
+                        'www.decathlon.co.uk','yaktrax.com','search.jd.com']) {
+    assert.ok(domains.has(domain), domain);
+  }
+  for (const [label] of page.matchAll(/<label\b[\s\S]*?<\/label>/g)) {
+    assert.doesNotMatch(label, /href="https:/);
+  }
+  for (const food of Object.values(foods)) assert.equal(new URL(food.source).protocol,'https:');
+});

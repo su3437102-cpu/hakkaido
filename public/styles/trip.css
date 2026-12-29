@@ -55,6 +55,8 @@ h2{font-size:1.15rem;line-height:1.4}
 #stops p{color:#425973;margin:5px 0;line-height:1.6}
 .transport{color:#385f79;font-size:.875rem;gap:6px;min-height:34px;padding-top:5px;border-top:1px solid #e6edf3}
 .meals{margin:8px 0 0}
+.dining-links{display:flex;flex-wrap:wrap;gap:0 16px}
+.dining-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:.93rem;font-weight:600}
 #notes{margin:0 5%;padding:16px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
 #notes p{margin-bottom:10px}
 #notes a{display:inline-block;padding:10px 0;font-size:1rem}

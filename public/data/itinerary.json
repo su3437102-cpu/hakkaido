@@ -227,7 +227,7 @@
       "lat": 43.0641,
       "lng": 141.35,
       "query": "布袋 赤れんがテラス店",
-      "source": "https://www.akarenga-terrace.jp/",
+      "source": "https://mitsui-shopping-park.com/urban/akatera/store/600394.html",
       "note": "札幌站南侧赤砖露台楼内；晚餐备选。"
     },
     "donburi": {
@@ -235,7 +235,7 @@
       "lat": 43.058,
       "lng": 141.3582,
       "query": "どんぶり茶屋 二条市場店",
-      "source": "https://donburi.jp/shop/nijo",
+      "source": "https://donburi.jp/zh-CN/shop/nijo",
       "note": "南3条东1-7，新二条市场内；适合作为二条市场午餐。"
     },
     "kushistation": {
@@ -275,13 +275,13 @@
       "lat": 43.0618,
       "lng": 141.3481,
       "query": "北菓楼 札幌本館",
-      "source": "https://www.kitakaro.com/",
+      "source": "https://www.kitakaro.com/ext/tenpo/index.html",
       "note": "市内方案的咖啡甜品候选；不为此增加跨城行程。"
     },
     "samamaruyama": {
       "name": "SAMA 圆山店（原推荐）",
       "query": "SAMA 円山店 札幌",
-      "source": "https://hb-sama.com/",
+      "source": "https://hb-sama.com/shopinfo/",
       "note": "原文件未明确可核对的分店，保留推荐，暂不落点。先确认分店再安排。"
     },
     "daio": {
@@ -311,7 +311,7 @@
     "sama": {
       "name": "SAMA 汤咖喱（分店待定）",
       "query": "SOUP CURRY SAMA 札幌",
-      "source": "https://hb-sama.com/",
+      "source": "https://hb-sama.com/shopinfo/",
       "note": "原计划未指定分店；先比较与札幌站北口酒店的距离，再决定是否外出。"
     },
     "kushisouth": {
@@ -335,7 +335,7 @@
       "lat": 42.7871,
       "lng": 141.6804,
       "query": "どんぶり茶屋 新千歳空港店",
-      "source": "https://donburi.jp/shop/chitose/",
+      "source": "https://donburi.jp/zh-CN/shop/chitose",
       "note": "国内线航站楼3F；需预留前往国际线柜台和安检的时间。"
     },
     "ramen": {
@@ -343,7 +343,7 @@
       "lat": 42.7876,
       "lng": 141.6808,
       "query": "北海道ラーメン道場 新千歳空港",
-      "source": "https://www.hokkaido-airports.com/ja/new-chitose/",
+      "source": "https://www.hokkaido-airports.com/zh-CHS/new-chitose/spend/shop/eat/",
       "note": "国内线航站楼3F，多家拉面店；按排队和剩余时间选择。"
     }
   },

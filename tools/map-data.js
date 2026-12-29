@@ -41,22 +41,22 @@ const places = {
 const food = (name,lat,lng,query,source,note) => ({...p(name,lat,lng,query),source,note});
 const foods = {
  horyu:food('寳龍 APIA店',43.0676,141.3506,'ラーメンの寳龍 アピア店','https://www.apiadome.com/','札幌站地下商场内；按楼内导览找店。'),
- hotei:food('布袋 赤れんがテラス店',43.0641,141.3500,'布袋 赤れんがテラス店','https://www.akarenga-terrace.jp/','札幌站南侧赤砖露台楼内；晚餐备选。'),
- donburi:food('どんぶり茶屋 二条市场店',43.0580,141.3582,'どんぶり茶屋 二条市場店','https://donburi.jp/shop/nijo','南3条东1-7，新二条市场内；适合作为二条市场午餐。'),
+ hotei:food('布袋 赤れんがテラス店',43.0641,141.3500,'布袋 赤れんがテラス店','https://mitsui-shopping-park.com/urban/akatera/store/600394.html','札幌站南侧赤砖露台楼内；晚餐备选。'),
+ donburi:food('どんぶり茶屋 二条市场店',43.0580,141.3582,'どんぶり茶屋 二条市場店','https://donburi.jp/zh-CN/shop/nijo','南3条东1-7，新二条市场内；适合作为二条市场午餐。'),
  kushistation:food('串鳥 札幌站前店',43.0661,141.3531,'串鳥 札幌駅前店 札幌TRビル','https://kushidori.com/shop/','北4条西2丁目，札幌TR大厦2F；晚餐后回北口酒店。'),
  naruto:food('若鶏時代なると 本店',43.2011,140.9952,'若鶏時代なると 本店 小樽','https://otaru.gr.jp/shop/wakatorijidai-naruto-honten','午餐主选。位于站北侧，从色内银行街前往需要折返。'),
  yabuhan:food('蕎麦屋 薮半',43.1954,140.9967,'蕎麦屋 薮半 小樽','https://yabuhan.co.jp/','午餐备选；小樽站南侧，想少折返时选择。'),
  matsuo:food('松尾成吉思汗 札幌站前店',43.0656,141.3503,'松尾ジンギスカン 札幌駅前店','https://www.matsuo1956.jp/shop/ekimae/','北3条西4-1-1，日本生命札幌大厦B1；晚餐建议预约。'),
- kitakaro:food('北菓楼 札幌本馆',43.0618,141.3481,'北菓楼 札幌本館','https://www.kitakaro.com/','市内方案的咖啡甜品候选；不为此增加跨城行程。'),
- samamaruyama:{name:'SAMA 圆山店（原推荐）',query:'SAMA 円山店 札幌',source:'https://hb-sama.com/',note:'原文件未明确可核对的分店，保留推荐，暂不落点。先确认分店再安排。'},
+ kitakaro:food('北菓楼 札幌本馆',43.0618,141.3481,'北菓楼 札幌本館','https://www.kitakaro.com/ext/tenpo/index.html','市内方案的咖啡甜品候选；不为此增加跨城行程。'),
+ samamaruyama:{name:'SAMA 圆山店（原推荐）',query:'SAMA 円山店 札幌',source:'https://hb-sama.com/shopinfo/',note:'原文件未明确可核对的分店，保留推荐，暂不落点。先确认分店再安排。'},
  daio:food('味の大王 登别温泉店',42.4925918,141.143313,'味の大王 登別温泉店','https://noboribetsu-spa.jp/spot/spot0189/','温泉街午餐主选；之后再去地狱谷。'),
  fukuan:food('そば処 福庵',42.4920,141.1429,'そば処 福庵 登別温泉','https://noboribetsu-spa.jp/','温泉街午餐备选；晚餐已包含在旅馆订单内。'),
  ippin:food('十勝豚丼いっぴん · 札幌站商圈',43.0677,141.3509,'十勝豚丼いっぴん 札幌駅','https://butadon-ippin.com/restaurant/','按原计划选择札幌站商圈门店，图示为商圈位置；请在官网确认最终分店。'),
- sama:{name:'SAMA 汤咖喱（分店待定）',query:'SOUP CURRY SAMA 札幌',source:'https://hb-sama.com/',note:'原计划未指定分店；先比较与札幌站北口酒店的距离，再决定是否外出。'},
+ sama:{name:'SAMA 汤咖喱（分店待定）',query:'SOUP CURRY SAMA 札幌',source:'https://hb-sama.com/shopinfo/',note:'原计划未指定分店；先比较与札幌站北口酒店的距离，再决定是否外出。'},
  kushisouth:food('串鳥 南二条店',43.0572,141.3499,'串鳥 南二条店','https://kushidori.com/shop/','南2条西5丁目，メゾン本府1F；冰雪节当天晚餐主选。'),
  manryu:food('札幌拉面 满龙 · 总本店',43.0531,141.3540,'満龍 総本店 札幌','https://manryu.co.jp/shop_ekimae.html','为原推荐明确薄野总本店作为导航候选；晚餐备选。'),
- airportdon:food('どんぶり茶屋 新千岁机场店',42.7871,141.6804,'どんぶり茶屋 新千歳空港店','https://donburi.jp/shop/chitose/','国内线航站楼3F；需预留前往国际线柜台和安检的时间。'),
- ramen:food('北海道拉面道场',42.7876,141.6808,'北海道ラーメン道場 新千歳空港','https://www.hokkaido-airports.com/ja/new-chitose/','国内线航站楼3F，多家拉面店；按排队和剩余时间选择。')
+ airportdon:food('どんぶり茶屋 新千岁机场店',42.7871,141.6804,'どんぶり茶屋 新千歳空港店','https://donburi.jp/zh-CN/shop/chitose','国内线航站楼3F；需预留前往国际线柜台和安检的时间。'),
+ ramen:food('北海道拉面道场',42.7876,141.6808,'北海道ラーメン道場 新千歳空港','https://www.hokkaido-airports.com/zh-CHS/new-chitose/spend/shop/eat/','国内线航站楼3F，多家拉面店；按排队和剩余时间选择。')
 };
 const stop = (place,time,title,mode='walk',note='',extra={}) => ({place,time,title,mode,note,...extra});
 const dinner = (time='18:00',choices=['horyu','hotei']) => stop('sapporo',time,'札幌站附近晚餐','walk','只选一家，不为名店长时间排队。',{meal:'晚餐',choices});
