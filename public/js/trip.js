@@ -66,6 +66,7 @@ function restaurantLinks(s){
  const contact=s.chosen==='matsuo'?'<a href="tel:+81112002989">电话问一人位</a>':'';
  return '<div class="dining-links"><a href="'+esc(s.point.source)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'+contact+'</div>';
 }
+const luggageLinks='<div class="dining-links"><a href="https://note.com/tourist_info/n/nd7027495c321" target="_blank" rel="noopener noreferrer">札幌站寄存详情</a><a href="https://www.sapporo.travel/news/2026-2027_winter-only_luggage_storage_and_same-day_delivery_services/" target="_blank" rel="noopener noreferrer">札幌旅游局公告</a></div>';
 function renderStop(s,i){
  const transport=s.transport||(s.mode==='rail'&&day.id==='eve'?'高铁 · 车次待定':modes[s.mode]);
  const modeIcon=paths[s.mode]?s.mode:s.mode==='metro'?'rail':'bus';
@@ -76,7 +77,7 @@ function renderStop(s,i){
  '<article><button class="number" aria-label="第 '+(i+1)+' 站完成" aria-pressed="'+done+'">'+(done?icon('check'):i+1)+'</button>'+
  '<div class="line"><time>'+esc(s.time)+'</time>'+(located(s)?'<button class="locate">'+icon('pin')+'看地图</button>':'')+'</div>'+
  '<h2>'+esc(s.title)+'</h2>'+(s.point?'<div class="place"><span>'+esc(s.point.query)+'</span>'+nav(s)+'</div>':'')+
- (s.note?'<p>'+esc(s.note)+'</p>':'')+alternatives+restaurantLinks(s)+'</article></li>';
+ (s.note?'<p>'+esc(s.note)+'</p>':'')+(s.luggage?luggageLinks:'')+alternatives+restaurantLinks(s)+'</article></li>';
 }
 function render(){
  rows=makeRows();

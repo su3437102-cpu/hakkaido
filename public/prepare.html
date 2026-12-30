@@ -71,8 +71,8 @@ h3{font-size:1.16rem;line-height:1.5;margin:24px 0 8px}
 .task input:checked+span strong:after{content:"　已完成";font-size:.82rem}
 .task span span{display:block}
 .task:focus-within,.task.spot{background:#f0f8ff;box-shadow:-8px 0 #f0f8ff,8px 0 #f0f8ff}
-#now .task:first-of-type{border:0;background:#fff5e8;padding:15px 16px;border-radius:12px}
-#now .task:first-of-type strong{color:#913d10}
+#now .task:first-of-type{border:0;background:var(--soft);padding:15px 16px;border-radius:12px}
+#now .task:first-of-type strong{color:var(--blue)}
 details{border:1px solid var(--line);border-radius:12px;padding:0 15px;margin:4px 0 12px}
 summary{color:var(--blue);font-weight:650;padding:12px 0}
 blockquote{background:#f2f7fb;border-left:3px solid #86b7d8;padding:12px 14px;border-radius:0 9px 9px 0;user-select:all}
@@ -256,12 +256,8 @@ dialog::backdrop{background:#10294388}
 <div class="shortcuts"><a href="#visa">签证入境</a><a href="#rail">JR 攻略</a><a href="#pack">行李选购</a><a href="#last">离家检查</a></div>
 </div>
 <div class="quick" role="group" aria-label="常用网站"><div class="sources"><a href="https://www.12306.cn/index/" target="_blank" rel="noopener noreferrer">铁路 12306</a><a href="https://www.eki-net.com/zh-CHS/jreast-train-reservation/Top/Index" target="_blank" rel="noopener noreferrer">JR 订票</a><a href="https://services.digital.go.jp/zh-cmn-hans/visit-japan-web" target="_blank" rel="noopener noreferrer">日本入境申报</a></div></div>
-<section id="now"><h2>今天先办这几件事</h2><p class="sub">先保住房间、确认出行条件，再付不能退的钱。</p>
-<label class="task"><input type="checkbox" data-key="hk-prep-hold"><span><strong>先联系札幌酒店，保留 1 月 29 日的房间</strong><span>原记录中第一段订单从 <b>1 月 28 日</b>开始，实际 29 日才到。先看最新订单，若仍差一天，今天就联系酒店和预订平台。问清能否改期、首晚如何计费、后续房晚是否保留，拿到书面确认。别直接缺席，也别先取消原订单。</span></span></label>
-<details><summary>给酒店的日文，复制到订单消息里</summary>
-<blockquote lang="ja">1月28日から予約していますが、実際の到着は1月29日の17時頃です。1月29日以降の予約をキャンセルせずにお部屋を確保していただけますか。初日の料金と日程変更の可否も教えてください。</blockquote>
-<p>意思是：我预计 1 月 29 日 17 点左右到，请保留 29 日之后的房间，并告知首晚收费和改期办法。只在酒店官方渠道或原订单内补充姓名和订单号。</p>
-</details>
+<section id="now"><h2>今天先办这几件事</h2><p class="sub">保存已确认的住宿资料，核对出行条件和退改规则。</p>
+<label class="task"><input type="checkbox" data-key="hk-prep-hold"><span><strong>保存札幌北口酒店改期确认信</strong><span>Route-Inn 札幌站前北口首段已确认。2027 年 1 月 29 日 15:00 起入住，2 月 2 日 10:00 前退房，共 4 晚（日本时间）。预计 17:00 到店。如当天延误至很晚，可通过原预订渠道告知酒店。</span></span></label>
 <div class="sources"><a href="https://www.route-inn.co.jp/hotel_list/hokkaido/index_hotel_id_241/" target="_blank" rel="noopener noreferrer">札幌北口酒店官网</a></div>
 <label class="task"><input type="checkbox" data-key="hk-prep-risk"><span><strong>先读出行提醒和退改条款</strong><span>外交部曾于 2026 年 3 月 26 日提醒中国公民近期避免前往日本。付款和出发前都要看最新公告，评估是否成行。确认签证延迟、暴雪、地震或交通停运时哪些费用可退，记下免费取消截止时间和时区。</span></span></label>
 <div class="sources"><a href="https://cs.mfa.gov.cn/aqtx/202607/t20260721_11988727.html" target="_blank" rel="noopener noreferrer">外交部赴日提醒原文</a><a href="https://cs.mfa.gov.cn/ljmdd/yz_645708/rb_647322/" target="_blank" rel="noopener noreferrer">中国领事服务网 · 日本</a><a href="https://sapporo.china-consulate.gov.cn/chn/" target="_blank" rel="noopener noreferrer">驻札幌总领馆</a></div>
@@ -345,8 +341,14 @@ dialog::backdrop{background:#10294388}
 <div class="sources"><a href="https://www.hongkongairlines.com/" target="_blank" rel="noopener noreferrer">香港航空</a><a href="https://www.jrhokkaido.co.jp/global/english/travel/airport.html" target="_blank" rel="noopener noreferrer">机场列车与车厢</a><a href="https://www.jrhokkaido.co.jp/global/cn/travel/airport_disruption.html" target="_blank" rel="noopener noreferrer">机场线停运对策</a><a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/airport/inter/arrival-step/" target="_blank" rel="noopener noreferrer">国际到达流程</a><a href="https://www.hokkaido-airports.com/zh-CHS/new-chitose/floormap/" target="_blank" rel="noopener noreferrer">新千岁楼层图</a></div>
 </section>
 <section id="stay"><h2>住宿、保险和独行保障</h2><p class="sub">把住哪里、谁能帮助你、万一延误如何处理，提前写在手机和一张纸上。</p>
-<label class="task"><input type="checkbox" data-key="hk-prep-hotel"><span><strong>核实三段日本住宿与现场费用</strong><span>1/29 至 2/2 札幌北口实际住 4 晚，2/2 至 2/3 登别第一滝本馆 1 晚，2/3 至 2/5 回原店 2 晚。逐单核对姓名、含餐、入住时限、付款状态，预留住宿税、入汤税及其他现场费用。</span></span></label>
-<label class="task"><input type="checkbox" data-key="hk-prep-storage"><span><strong>确认能否跨夜寄存大箱</strong><span>2/2 退房到 2/3 再入住之间，需要酒店同意。问清费用、取件时间，保留寄存凭证。若不行，提前查札幌站附近能过夜的寄存处和取件规则，或带箱到登别。</span></span></label>
+<label class="task"><input type="checkbox" data-key="hk-prep-hotel"><span><strong>核实三段日本住宿与现场费用</strong><span>1/29 至 2/2 札幌北口已订 4 晚，2/2 至 2/3 登别第一滝本馆 1 晚，2/3 至 2/5 回原店 2 晚。逐单核对姓名、含餐、入住时限、付款状态，预留住宿税、入汤税及其他现场费用。</span></span></label>
+<label id="luggage" class="task"><input type="checkbox" data-key="hk-prep-storage"><span><strong>选好 2 月 2 日至 3 日的大箱寄存方案</strong><span>札幌北口酒店常规寄存只到退房当天 12:00。要留到次日，须先得到酒店明确同意。未确认时，可选以下站内寄存点，或查 JR 札幌站储物柜能否过夜。</span></span></label>
+<aside><b>可选 · ヤマト運輸冬季人工寄存</b>
+<p>JR 札幌站西通道北口的北海道札幌观光案内所内。站内找「西コンコース北口」和「北海道さっぽろ観光案内所」。服务至 2027 年 2 月 28 日，2 月 2 日、3 日均开放，时间为 09:00–19:30（日本时间）。</p>
+<p><b>2/2 存箱</b>　每件每天 1,000 日元，过夜按两天计，每件共 2,000 日元。建议备现金。退房后留出排队时间，保管好寄存单。未预约，现场不保证有空位。</p>
+<p><b>2/3 取箱</b>　回札幌站后先取箱，再去酒店。务必在 19:30 前取回，过时须次日再取，每件另收 1,000 日元。</p></aside>
+<div class="sources"><a href="https://note.com/tourist_info/n/nd7027495c321" target="_blank" rel="noopener noreferrer">札幌站寄存详情</a><a href="https://www.sapporo.travel/news/2026-2027_winter-only_luggage_storage_and_same-day_delivery_services/" target="_blank" rel="noopener noreferrer">札幌旅游局公告</a></div>
+<p>如想先询问酒店能否例外保管一晚，可给前台看这句话。</p>
 <blockquote lang="ja">2月2日にチェックアウトして、3日にまた泊まります。スーツケースを一晩預かっていただけますか。料金はいくらですか。</blockquote>
 <label class="task"><input type="checkbox" data-key="hk-prep-dinner"><span><strong>确认温泉旅馆晚餐时间、过敏和入住要求</strong><span>第一滝本館，北海道登別市登別温泉町55。电话 <a href="tel:+81143842111">0143-84-2111</a>。已含晚餐和早餐，提前确认最迟到馆时间。有食物过敏请先联系旅馆。交通延误时先联络旅馆，优先入住。</span></span></label>
 <div class="sources"><a href="https://takimotokan.co.jp/zh-hans/" target="_blank" rel="noopener noreferrer">第一泷本馆中文官网</a><a href="https://takimotokan.co.jp/zh-hans/contact/" target="_blank" rel="noopener noreferrer">联系温泉旅馆</a></div>
@@ -458,7 +460,7 @@ dialog::backdrop{background:#10294388}
 <label class="task"><input type="checkbox" data-key="hk-prep-flat"><span><strong>把家里安排好</strong><span>处理易腐食品和垃圾，安排宠物、植物及快递。检查炉火、燃气、水龙头、非必要电源、门窗。留下应急钥匙或可靠联系人。</span></span></label>
 <label class="task"><input type="checkbox" data-key="hk-prep-route"><span><strong>确认车站、酒店和接驳</strong><span>对照高铁票确认广州东或广州南，截图西九龙到香港酒店的路线。确认次日到 T2 的车及备选，查航变。把行程发给家人。</span></span></label>
 <label class="task"><input type="checkbox" data-key="hk-prep-offline"><span><strong>把最重要的资料留在手机本地</strong><span>点顶部「保存离线版」下载独立网页。iPhone 也可在 Safari 里点分享、打印，在预览页上用双指放大，再点分享，存到「文件」里的「我的 iPhone」。开启飞行模式试读。离线网页与在线记录分开，换设备前到首页「旅行资料」备份勾选记录。</span></span></label>
-<p class="end">核对日期为 2026 年 12 月 29 日。航班与住宿按已有行程，签证状态以实际通知为准。车费、巴士时刻、假日安排及入境规定可能调整，请在付款和出发前复核各节原始来源。</p></section>
+<p class="end">手册核对日期为 2026 年 12 月 29 日。札幌住宿及寄存信息于 12 月 30 日更新。航班与住宿按已有行程，签证状态以实际通知为准。车费、巴士时刻、假日安排及入境规定可能调整，请在付款和出发前复核各节原始来源。</p></section>
 
 <footer>勾选只保存在当前浏览器。换设备前，在每日行程的「旅行资料」里备份记录。离线版保留正文，外部链接和电子签展示需要联网。<br>
 <a href="#top">回到顶部</a><a href="index.html">每日行程</a><button type="button" id="print">打印或存为 PDF</button></footer>

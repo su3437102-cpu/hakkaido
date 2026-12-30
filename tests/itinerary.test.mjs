@@ -113,3 +113,20 @@ test('preparation links keep shopping separate from checkboxes and use direct of
   }
   for (const food of Object.values(foods)) assert.equal(new URL(food.source).protocol,'https:');
 });
+
+test('confirmed Sapporo nights and optional overnight storage agree on mobile and in the guides', async () => {
+  assert.match(days[1].stops.find(s => s.place === 'hotel').note, /1 月 29 日 15:00 起入住，2 月 2 日 10:00 前退房，共 4 晚/);
+  const drop = days[5].stops.find(s => s.luggage);
+  const pickup = days[6].stops.find(s => s.luggage);
+  assert.deepEqual([drop.place, drop.time, pickup.place, pickup.time], ['hotel','09:00','sapporo','13:00–14:00左右']);
+  assert.match(drop.note, /12:00.*ヤマト運輸.*西通道北口.*1,000 日元.*2,000 日元.*未预约/);
+  assert.match(pickup.note, /ヤマト運輸.*2\/3 19:30/);
+  for (const file of ['public/prepare.html','public/guide.html','standalone/index.html','archive/original/index.html']) {
+    const text = await readFile(new URL('../' + file, import.meta.url), 'utf8');
+    for (const expected of ['1 月 29 日 15:00','2 月 2 日 10:00','共 4 晚','ヤマト運輸','09:00–19:30',
+                            '2,000 日元','nd7027495c321','2026-2027_winter-only_luggage_storage_and_same-day_delivery_services/']) {
+      assert.ok(text.includes(expected), file + ' missing ' + expected);
+    }
+    assert.ok(!/1月28日.*?から予約|1\/28[–—-]2\/2|首晚(?:需复核|未到)|寄存在札幌原酒店/.test(text), file);
+  }
+});
